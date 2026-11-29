@@ -79,6 +79,9 @@ Lessons:
 - Sources listed under every video; a named host with running counters (countries left / people left).
 Our edge to keep: viewers vote in comments (the game), roasting host, character reactions. Don't copy their rules; find our own shocking comparisons.
 
+## Titles (creator rule)
+Never put emojis in titles, on any platform.
+
 ## Dashboard (standing instruction)
 Live page: https://claude.ai/artifact/1eecV8FvECv2MPXaLrSigY (db collections: stats, history, videos, calendar, ideas, progress).
 Whenever the creator reports something (a post went up, a new video, new numbers, a new idea), update the matching rows right away
