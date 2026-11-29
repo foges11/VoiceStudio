@@ -272,7 +272,7 @@ const Caption: React.FC<{ t: number }> = ({ t }) => {
 };
 
 type Sfx = "pop" | "zap" | "tick" | "thud" | "swoosh" | "ding" | "whoosh" | "boom" | "riser";
-const VOL: Record<Sfx, number> = { pop: 0.15, zap: 0.15, tick: 0.1, thud: 0.2, swoosh: 0.12, ding: 0.14, whoosh: 0.12, boom: 0.28, riser: 0.14 };
+const VOL: Record<Sfx, number> = { pop: 0.25, zap: 0.25, tick: 0.17, thud: 0.33, swoosh: 0.2, ding: 0.23, whoosh: 0.2, boom: 0.45, riser: 0.23 };
 const SFX: [number, Sfx][] = [
   [0, "riser"],
   [T.countries - 0.2, "thud"],
