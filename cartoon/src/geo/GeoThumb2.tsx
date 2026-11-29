@@ -104,9 +104,10 @@ export const GeoThumb2: React.FC = () => {
             10 GOLDS
           </text>
         </g>
-        <g transform="translate(1460 830) rotate(-10)">
-          <rect x={-230} y={-62} width={460} height={124} rx={18} fill="#fff" stroke={RED} strokeWidth={12} />
-          <text y={32} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={92} fill={RED}>
+        <g transform="translate(1395 838) rotate(-10) scale(0.92)">
+          <rect x={-330} y={-92} width={660} height={184} rx={24} fill={RED} stroke={INK} strokeWidth={12} />
+          <rect x={-306} y={-68} width={612} height={136} rx={14} fill="none" stroke="#fff" strokeWidth={8} />
+          <text y={44} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={134} fill="#fff" stroke={INK} strokeWidth={10} paintOrder="stroke">
             DELETED
           </text>
         </g>
