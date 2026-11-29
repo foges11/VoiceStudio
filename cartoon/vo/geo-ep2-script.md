@@ -6,7 +6,7 @@ Data: `cartoon/plan/olympic-gold-data.json`.
 
 ## Hook
 
-One rule. Half the planet, deleted. If your country has never won an Olympic gold medal, it's gone. And the country that wins this whole thing? It only has two gold medals. Ever.
+No Olympic gold? You're deleted. Half the planet, gone in one rule. And the country that wins this whole thing? It only has two gold medals. Ever.
 
 I'm the host. I'm a globe. Here's the game. Every round, I raise the bar. A minimum number of gold medals, all time, Summer and Winter. Fall under the bar, and your country gets deleted. Find your country now. Let's see how high it climbs.
 
