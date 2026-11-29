@@ -105,6 +105,36 @@ export const FLAGS: Record<string, React.ReactNode> = {
       <circle cx={50} cy={0} r={14} fill="none" stroke="#c9a227" strokeWidth={5} />
     </g>
   ),
+  CHINA: (
+    <g>
+      <rect x={-100} y={-100} width={200} height={200} fill="#de2910" />
+      <path d="M -52 -62 L -44 -38 L -19 -38 L -39 -23 L -32 1 L -52 -14 L -72 1 L -65 -23 L -85 -38 L -60 -38 Z" fill="#ffde00" />
+      {[
+        [-12, -72],
+        [4, -54],
+        [4, -30],
+        [-12, -12],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={7} fill="#ffde00" />
+      ))}
+    </g>
+  ),
+  NORWAY: (
+    <g>
+      <rect x={-100} y={-100} width={200} height={200} fill="#ba0c2f" />
+      <rect x={-100} y={-22} width={200} height={44} fill="#fff" />
+      <rect x={-52} y={-100} width={44} height={200} fill="#fff" />
+      <rect x={-100} y={-11} width={200} height={22} fill="#00205b" />
+      <rect x={-41} y={-100} width={22} height={200} fill="#00205b" />
+    </g>
+  ),
+  LIECHTENSTEIN: (
+    <g>
+      <rect x={-100} y={-100} width={200} height={100} fill="#002b7f" />
+      <rect x={-100} y={0} width={200} height={100} fill="#ce1126" />
+      <path d="M -62 -30 L -66 -62 L -50 -46 L -40 -70 L -30 -46 L -14 -62 L -18 -30 Z" fill="#ffd83d" stroke="#000" strokeWidth={2} />
+    </g>
+  ),
 };
 
 export type Mood = "smug" | "happy" | "scared" | "crying" | "angry" | "cool" | "shocked";
