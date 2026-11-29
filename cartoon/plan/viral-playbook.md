@@ -67,6 +67,18 @@ Fix every failure first, then send with a one-line pass report.
 - [ ] Reply plan for the first hour
 - [ ] Reminder set to pull retention in 2-3 days
 
+## Competitor: Eight Billion Dots (@EightBillionDots, joined Oct 31 2026, monetized in ~1 month)
+1.18K subs, 672K views, 31 long-forms. Cadence: 1 long-form (7-10 min) + 2 Shorts EVERY day.
+Long-forms (RSS, Nov 24-29): City > your country 234K | A line touches your country 57K | Indian state > your country 40K |
+Letter in name 17K | Brazilian state bigger 4K | Flag has this 7.7K | off-format story ("Who stole the Opera House") 1.3K.
+Shorts: "What if the X got DELETED?" (hemisphere, tropics, coasts) 14-25K vs "Countries with the most X" 3-10K.
+Lessons:
+- Title = "If [one rule], [Your Country/It] Is Deleted. Only 1 Survives | Countryballs". One rule per video, "your country" in the title, "Countryballs" for search.
+- Best rule = a shocking real-data comparison (a CITY beats whole countries). Thumbnail states it with numbers: "TOKYO > AUSTRALIA?! 33M vs 27M" + DELETED stamp on a flag map.
+- Off-format = flop. Deletion hypotheticals beat "most X" lists in Shorts.
+- Sources listed under every video; a named host with running counters (countries left / people left).
+Our edge to keep: viewers vote in comments (the game), roasting host, character reactions. Don't copy their rules; find our own shocking comparisons.
+
 ## Series operations (while it's hot)
 - Pin a comment: "Day N drops tomorrow. Comment a country to vote."
 - Reply to the top comments early (each reply is another comment).
