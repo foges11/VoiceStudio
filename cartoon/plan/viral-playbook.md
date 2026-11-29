@@ -32,6 +32,10 @@ Contrast: the finance shorts were explainers (we talk, viewer listens), had a sl
 15. **A clean voice.** Fix CapCut misreads before anything else (spell numbers as words; splice a bad word from elsewhere in the take).
 16. **Cross-link.** Setting the long-form as the Short's related video sent viewers to the long-form.
 
+## Rule: nothing is sent to the creator until it passes this checklist
+Run it on the rendered file (stills at each beat, voice transcription, audio peaks, flicker scan).
+Fix every failure first, then send with a one-line pass report.
+
 ## Checklist for every new Short
 - [ ] Does commenting *play the game*? Is the answer one word tied to identity (country, team, city, name, birth month)?
 - [ ] Are the rules and the viewer's power stated by 3 s?
