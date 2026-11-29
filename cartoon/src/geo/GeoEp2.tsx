@@ -19,9 +19,13 @@ export const GEO2_FPS = 30;
 const TOT = MARKS.tot;
 export const GEO2_FRAMES = Math.ceil(TOT * GEO2_FPS);
 const WORDS = WORDS_JSON as [string, number, number][];
-const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+const NUMW: Record<string, string> = { zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", fourteen: "14", seventeen: "17" };
+const n = (s: string) => {
+  const x = s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return NUMW[x] ?? x; // the transcript writes some numbers as words, some as digits
+};
 const TW = (w: string, after: number) => {
-  const x = WORDS.find((y) => y[1] >= after - 0.05 && (/^[0-9]+$/.test(w) ? n(y[0]) === w : n(y[0]).startsWith(n(w)))); // numbers match exactly ("14" must not hit "146")
+  const x = WORDS.find((y) => y[1] >= after - 0.05 && (/^[0-9]+$/.test(n(w)) ? n(y[0]) === n(w) : n(y[0]).startsWith(n(w)))); // numbers match exactly ("14" must not hit "146")
   if (!x) throw new Error(`no word "${w}" after ${after}`);
   return x[1];
 };
@@ -997,8 +1001,8 @@ const Outro: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ------------------------------------------------------------------ sound
-type Sfx = "pop" | "tick" | "swoosh" | "tap" | "zap" | "ding" | "thud";
-const VOL: Record<Sfx, number> = { pop: 0.1, tick: 0.06, swoosh: 0.08, tap: 0.08, zap: 0.09, ding: 0.1, thud: 0.14 };
+type Sfx = "pop" | "tick" | "swoosh" | "tap" | "zap" | "ding" | "thud" | "riser" | "boom" | "whoosh";
+const VOL: Record<Sfx, number> = { pop: 0.16, tick: 0.1, swoosh: 0.13, tap: 0.12, zap: 0.15, ding: 0.16, thud: 0.22, riser: 0.16, boom: 0.3, whoosh: 0.12 };
 const SFX: [number, Sfx][] = (() => {
   const ev: [number, Sfx][] = [];
   for (let i = 0; i < 8; i++) ev.push([i * 0.18, "tap"]);
@@ -1012,8 +1016,25 @@ const SFX: [number, Sfx][] = (() => {
   FINAL_COUNT.forEach(([, a]) => ev.push([a, "tick"]));
   PC_ROWS.forEach(([, , , a]) => ev.push([a, "tick"]));
   ev.push([C.wins, "ding"], [C.wins + 0.25, "ding"], [C.back, "swoosh"], [C.lie, "ding"], [C.lie + 0.25, "ding"]);
+  // camera moves
+  SHOTS.slice(1).forEach(([a]) => ev.push([a, "whoosh"]));
+  // build-ups into the big reveals, impacts on cast deletions
+  ev.push([C.nobody - 1.5, "riser"], [C.usaNum - 1.4, "riser"], [C.lie - 1.5, "riser"], [C.person - 1.3, "riser"]);
+  Object.values(OUT).forEach((a) => ev.push([a + 0.05, "boom"]));
+  ev.push([C.lie, "boom"]);
   return ev.sort((a, b) => a[0] - b[0]);
 })();
+
+// music bed: ducks under the voice, cuts out for the Liechtenstein reveal, fades at the ends
+const bedVol = (fr: number) => {
+  const t = fr / GEO2_FPS;
+  let a = 0;
+  for (let k = -4; k <= 4; k++) a = Math.max(a, (AMP as number[])[fr + k] ?? 0);
+  let v = 0.13 * (1 - 0.45 * Math.min(1, a * 1.4));
+  v *= clamp(t / 1.0) * clamp((TOT - t) / 2.5);
+  v *= 1 - clamp((t - (C.firstPlace - 0.6)) / 0.5) * clamp((C.lie + 0.8 - t) / 0.5);
+  return v;
+};
 
 // ------------------------------------------------------------------ main
 export const GeoEp2: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
@@ -1065,6 +1086,7 @@ export const GeoEp2: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
         <RuleCard t={t} />
       </svg>
       {audio ? <Audio src={staticFile("geo/geo-ep2-vo.wav")} volume={1} /> : null}
+      {audio ? <Audio src={staticFile("geo/bed.wav")} volume={bedVol} /> : null}
       {audio
         ? SFX.map(([at, k], i) => (
             <Sequence key={i} from={Math.max(0, Math.round(at * GEO2_FPS))} durationInFrames={30}>
