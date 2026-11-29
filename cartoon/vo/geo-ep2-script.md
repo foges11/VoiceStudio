@@ -1,4 +1,4 @@
-# Geo Episode 2: If Your Country Has Never Won an Olympic Gold, It's Deleted. Only 1 Survives | Countryballs
+# Geo Episode 2: If Your Country Has Never Won an Olympic Gold, It's Deleted. Only 1 Survives
 
 Host = only voice. `> BUBBLE` lines are on-screen speech bubbles, never spoken. Spoken text uses words for numbers (CapCut-safe).
 Rule: medals count under the country's own current team (official all-time table, 1896-2026, Summer + Winter).
