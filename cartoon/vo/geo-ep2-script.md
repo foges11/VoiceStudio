@@ -6,9 +6,9 @@ Data: `cartoon/plan/olympic-gold-data.json`.
 
 ## Hook
 
-One rule. Half the planet, deleted. If your country has never won an Olympic gold medal, it's gone. And the winner at the end? You're going to argue about it.
+One rule. Half the planet, deleted. If your country has never won an Olympic gold medal, it's gone. And the country that wins this whole thing? It only has two gold medals. Ever.
 
-Welcome back. I'm the host. Still a globe. Still in charge. Here's the game. Every round, I raise the bar. A minimum number of gold medals, all time, Summer and Winter. Fall under the bar, and your country gets deleted. Find your country now. Let's see how high it climbs.
+I'm the host. I'm a globe. Here's the game. Every round, I raise the bar. A minimum number of gold medals, all time, Summer and Winter. Fall under the bar, and your country gets deleted. Find your country now. Let's see how high it climbs.
 
 ## Round 1: Zero
 
@@ -75,6 +75,8 @@ But Denmark. Denmark has exactly fifty. Not forty-nine. Fifty. A country of six 
 > BUBBLE (Denmark chip): Phew.
 
 Twenty-five countries left.
+
+And quick reminder. The winner of this video has only two gold medals. Which means it's already been deleted. Yes, really. Stay to the end, and you'll see how.
 
 ## Round 4: One Hundred
 
@@ -176,7 +178,7 @@ And here's the best part. Both of those golds were won by the same skier. Hanni 
 
 ## Outro
 
-So America won. And then Liechtenstein won. It depends how you count, and I already know you're going to fight about it.
+So America won. And then Liechtenstein won. Two gold medals, and it beat everyone. It depends how you count, and I already know you're going to fight about it.
 
 Now tell me. Which round did your country die in? Comment it. And if your country made it past round three, I want to hear you brag.
 
