@@ -21,7 +21,7 @@ export const GEO2_FRAMES = Math.ceil(TOT * GEO2_FPS);
 const WORDS = WORDS_JSON as [string, number, number][];
 const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const TW = (w: string, after: number) => {
-  const x = WORDS.find((y) => y[1] >= after - 0.05 && n(y[0]).startsWith(n(w)));
+  const x = WORDS.find((y) => y[1] >= after - 0.05 && (/^[0-9]+$/.test(w) ? n(y[0]) === w : n(y[0]).startsWith(n(w)))); // numbers match exactly ("14" must not hit "146")
   if (!x) throw new Error(`no word "${w}" after ${after}`);
   return x[1];
 };
