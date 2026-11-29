@@ -6,7 +6,7 @@ Data: `cartoon/plan/olympic-gold-data.json`.
 
 ## Hook
 
-No Olympic gold? You're deleted. Half the planet, gone in one rule. And the country that wins this whole thing? It only has two gold medals. Ever.
+No Olympic gold? You're deleted. Half the planet, gone in one rule. And the country that wins this whole thing? Nobody guesses it. Nobody.
 
 I'm the host. I'm a globe. Here's the game. Every round, I raise the bar. A minimum number of gold medals, all time, Summer and Winter. Fall under the bar, and your country gets deleted. Find your country now. Let's see how high it climbs.
 
@@ -76,7 +76,7 @@ But Denmark. Denmark has exactly fifty. Not forty-nine. Fifty. A country of six 
 
 Twenty-five countries left.
 
-And quick reminder. The winner of this video has only two gold medals. Which means it's already been deleted. Yes, really. Stay to the end, and you'll see how.
+And quick reminder. The winner of this video is not who you think. Not even close. Stay to the end.
 
 ## Round 4: One Hundred
 
