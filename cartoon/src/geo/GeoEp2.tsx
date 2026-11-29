@@ -392,6 +392,15 @@ const cameras = (t: number): { stage: Cam; map: Cam; mapOp: number } => {
     const cur = shotCam(j, t);
     if (j !== i || i === 0 || isMap(SHOTS[i - 1][1]) !== m) return cur;
     const prev = shotCam(i - 1, t);
+    // two far-apart zoomed shots: pull back, travel, push in (a straight pan at full zoom is an unreadable blur)
+    const dist = Math.hypot(cur.cx - prev.cx, cur.cy - prev.cy);
+    const zMid = Math.max(1, Math.min(prev.z, cur.z, 1500 / (dist + 1)));
+    if (m && zMid < Math.min(prev.z, cur.z) * 0.85) {
+      const v = inOut((t - SHOTS[i][0]) / 1.2);
+      const lz2 = v < 0.5 ? Math.exp(Math.log(prev.z) + (Math.log(zMid) - Math.log(prev.z)) * inOut(v * 2)) : Math.exp(Math.log(zMid) + (Math.log(cur.z) - Math.log(zMid)) * inOut((v - 0.5) * 2));
+      const kp = inOut(clamp((v - 0.1) / 0.55)); // travel while zoomed out, arrive before pushing in
+      return { cx: prev.cx + (cur.cx - prev.cx) * kp, cy: prev.cy + (cur.cy - prev.cy) * kp, z: lz2 };
+    }
     const lz = Math.exp(Math.log(prev.z) + (Math.log(cur.z) - Math.log(prev.z)) * u);
     const k = Math.abs(cur.z - prev.z) < 1e-6 ? u : clamp((lz - prev.z) / (cur.z - prev.z));
     return { cx: prev.cx + (cur.cx - prev.cx) * k, cy: prev.cy + (cur.cy - prev.cy) * k, z: lz };
