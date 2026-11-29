@@ -48,6 +48,25 @@ Fix every failure first, then send with a one-line pass report.
 - [ ] Is it 15 to 25 s, with the voice QA'd and SFX under the voice?
 - [ ] Is the title "You [verb] [stakes] (Day/Part N)"?
 
+## Growth moves (run through these with the creator at post time)
+1. Cross-post to TikTok (Kal_Animates) as well as YouTube, Instagram, Facebook.
+2. Every long-form becomes 4-5 Shorts (one per round/fact), each linking back as the related video.
+3. Win the first hour: pin an argument-starting comment, reply to 10-20 comments.
+4. Keep the next series ready (same mechanic, one-word identity answer) so a series ending never leaves a dead week.
+5. Pre-publish check on the rendered file, done before sending (see rule above).
+6. Pull retention 2-3 days after posting, name the drop-off second and its cause, add the fix to this playbook.
+7. Important Shorts: different opening line on YouTube vs Instagram; long-forms: Test & Compare 2-3 thumbnails.
+8. Weekly scan of what's taking off in geography/comment-game videos (vidIQ) and adapt formats, never copy.
+9. Post at a steady time every day during a series.
+
+## Post-time checklist (say it to the creator when they're about to post)
+- [ ] Title + description + 3 hashtags ready; long-form set as related video
+- [ ] Pinned comment written (argument starter / next-day tease)
+- [ ] Posting on YouTube, Instagram, Facebook AND TikTok
+- [ ] Same time as the last episode (series)
+- [ ] Reply plan for the first hour
+- [ ] Reminder set to pull retention in 2-3 days
+
 ## Series operations (while it's hot)
 - Pin a comment: "Day N drops tomorrow. Comment a country to vote."
 - Reply to the top comments early (each reply is another comment).
