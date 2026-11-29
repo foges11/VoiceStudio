@@ -17,6 +17,7 @@ import { Ep1Thumb } from "./coinflip/Ep1Thumb";
 import { GeoCast } from "./geo/GeoCast";
 import { GeoEp1, GEO1_FPS, GEO1_FRAMES } from "./geo/GeoEp1";
 import { GeoThumb } from "./geo/GeoThumb";
+import { GeoThumb2 } from "./geo/GeoThumb2";
 import { GeoEp2, GEO2_FPS, GEO2_FRAMES } from "./geo/GeoEp2";
 import { GeoBanner, GeoPfp } from "./geo/GeoBrand";
 import { GeoShort1, GS1_FPS, GS1_FRAMES } from "./geo/GeoShort1";
@@ -84,6 +85,7 @@ export const Root: React.FC = () => (
     <Composition id="GeoPfp" component={GeoPfp} durationInFrames={1} fps={30} width={800} height={800} />
     <Composition id="GeoBanner" component={GeoBanner} durationInFrames={1} fps={30} width={2560} height={1440} />
     <Composition id="GeoEp2" component={GeoEp2} durationInFrames={GEO2_FRAMES} fps={GEO2_FPS} width={1920} height={1080} defaultProps={{ audio: true }} />
+    <Composition id="GeoThumb2" component={GeoThumb2} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="GeoThumb" component={GeoThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="GeoCast" component={GeoCast} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="CoinflipEp1Test" component={Ep1Test} durationInFrames={EP1T_FRAMES} fps={EP1T_FPS} width={1920} height={1080} />

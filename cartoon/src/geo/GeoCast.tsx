@@ -135,6 +135,24 @@ export const FLAGS: Record<string, React.ReactNode> = {
       <path d="M -62 -30 L -66 -62 L -50 -46 L -40 -70 L -30 -46 L -14 -62 L -18 -30 Z" fill="#ffd83d" stroke="#000" strokeWidth={2} />
     </g>
   ),
+  CUBA: (
+    <g>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x={-100} y={-100 + i * 40} width={200} height={40} fill={i % 2 ? "#fff" : "#002a8f"} />
+      ))}
+      <path d="M -100 -100 L 20 0 L -100 100 Z" fill="#cf142b" />
+      <path d="M -60 -22 L -54 -6 L -37 -6 L -51 4 L -46 20 L -60 10 L -74 20 L -69 4 L -83 -6 L -66 -6 Z" fill="#fff" />
+    </g>
+  ),
+  INDIA: (
+    <g>
+      <rect x={-100} y={-100} width={200} height={67} fill="#ff9933" />
+      <rect x={-100} y={-33} width={200} height={67} fill="#fff" />
+      <rect x={-100} y={34} width={200} height={66} fill="#138808" />
+      <circle r={24} fill="none" stroke="#000080" strokeWidth={5} />
+      <circle r={5} fill="#000080" />
+    </g>
+  ),
 };
 
 export type Mood = "smug" | "happy" | "scared" | "crying" | "angry" | "cool" | "shocked";
