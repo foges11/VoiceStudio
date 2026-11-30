@@ -10,10 +10,13 @@ import WORLD from "./world.json";
 import { FLAGS, Host, INK } from "./GeoCast";
 
 export const GS4_FPS = 30;
-export const GS4_FRAMES = Math.ceil(27.9 * GS4_FPS);
+export const GS4_FRAMES = Math.ceil(25.4 * GS4_FPS);
 const WORDS = WORDS_JSON as [string, number, number][];
 const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+// "after" hints are in the v1 voice timeline; v2 cut "All four survived barely" (1.39 s at 20.5 s) and sped up 4%
+const A = (x: number) => (x >= 20.5 ? x - 1.39 : x) / 1.04;
 const TW = (w: string, after = 0) => {
+  after = A(after);
   const x = WORDS.find((y) => y[1] >= after - 0.05 && (/^[0-9]+$/.test(n(w)) ? n(y[0]) === n(w) : n(y[0]).startsWith(n(w))));
   if (!x) throw new Error(`no word ${w}`);
   return x[1];
@@ -54,7 +57,7 @@ const T = {
   taiwan: TW("taiwan"),
   vietnam: TW("vietnam"),
   tied: TW("tied"),
-  all: TW("all", 19),
+  last: TW("last", 18),
   hundred: TW("100"),
   comment: TW("comment"),
   tomorrow: TW("tomorrow"),
@@ -87,7 +90,7 @@ const TIE: [string, number][] = [
   ["Taiwan", T.taiwan],
   ["Vietnam", T.vietnam],
 ];
-const SAVE_AT = T.all + 0.25;
+const SAVE_AT = T.last; // "...tied for last": the four survive
 const WAVE_END = T.ghana + 0.5;
 const goneAt = (c: { n: string; r: number }) => {
   const m = NAMED.find(([k]) => k === c.n);
@@ -107,7 +110,7 @@ const fillOf = (c: (typeof WC)[number], t: number) => {
   const tie = TIE.find(([k]) => k === c.n);
   if (tie && t >= tie[1] - 0.1 && t < SAVE_AT) return blink ? RED : base;
   if (tie && t >= SAVE_AT && t < SAVE_AT + 0.5) return GREEN;
-  if (t >= T.tomorrow && c.r < 0.5) return blink ? RED : base; // illustration: half of the survivors at risk
+  if (t >= T.tomorrow) return Math.sin(t * 6) > 0.3 ? "#ff8a80" : base; // every survivor is at risk tomorrow
   return base;
 };
 
@@ -132,7 +135,7 @@ const SHOTS: [number, Cam][] = [
   ...NAMED.map(([k, a]): [number, Cam] => [a - 0.25, at(k, k === "Jamaica" ? 7 : 4)]),
   [WAVE_END, { cx: 1000, cy: 520, z: 1.5 }],
   [T.guatemala - 0.3, { cx: 1035, cy: 430, z: 0.9 }], // all four tied countries in one frame (no whip-pans between them)
-  [T.all - 0.1, WIDE],
+  [T.hundred - 0.3, WIDE],
 ];
 const camAt = (t: number): Cam => {
   let i = 0;
@@ -180,7 +183,7 @@ const MapLayer: React.FC<{ t: number }> = ({ t }) => {
       {t < RESET
         ? TIE.map(([k, a]) => {
             const [x, y] = ctr(k);
-            return <Stamp key={k} x={x} y={y} z={cam.z} u={(t - a) / 1.4} text="TIED" color={GOLD} />;
+            return <Stamp key={k} x={x} y={y} z={cam.z * 1.7} u={(t - a) / 1.4} text="TIED" color={GOLD} />;
           })
         : null}
     </g>
@@ -300,10 +303,26 @@ const Left: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+// personal stakes: every viewer checks the map for their own country
+const YoursGone: React.FC<{ t: number }> = ({ t }) => {
+  const a = T.jamaica - 0.1;
+  const b = T.guatemala - 0.2;
+  if (t < a || t >= b) return null;
+  const o = ease((t - a) / 0.2) * clamp((b - t) / 0.2);
+  const pulse = 1 + 0.05 * Math.sin(t * 9);
+  return (
+    <g transform={`translate(540 560) rotate(-4) scale(${(0.8 + 0.2 * o) * pulse})`} opacity={o}>
+      <text textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={104} fill="#fff" stroke={INK} strokeWidth={16} paintOrder="stroke">
+        IS <tspan fill={GOLD}>YOURS</tspan> GONE?
+      </text>
+    </g>
+  );
+};
+
 const TieCard: React.FC<{ t: number }> = ({ t }) => {
   const saved = ease((t - SAVE_AT) / 0.2);
   return (
-    <Pop t={t} a={T.guatemala - 0.15} b={T.hundred - 0.15} y={360}>
+    <Pop t={t} a={T.guatemala - 0.15} b={T.hundred + 0.35} y={360}>
       <rect x={-460} y={-110} width={920} height={220} rx={34} fill={saved > 0.5 ? GREEN : INK} stroke={INK} strokeWidth={8} />
       <text y={-22} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={64} fill={saved > 0.5 ? "#fff" : GOLD}>
         {saved > 0.5 ? "ALL 4 SURVIVE" : "TIED FOR LAST"}
@@ -346,23 +365,15 @@ const CommentCard: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-const DayBadge: React.FC<{ t: number }> = ({ t }) => {
-  const end = t >= RESET - 0.2;
-  const k = end ? 1.6 - 0.6 * ease((t - RESET + 0.2) / 0.25) : 1;
-  return (
-    <g transform={`translate(${end ? 540 : 180} ${end ? 820 : 130}) scale(${end ? k : 0.6})`}>
-      <rect x={-200} y={-74} width={400} height={130} rx={30} fill={GOLD} stroke={INK} strokeWidth={8} />
-      <text y={30} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={96} fill={INK}>
-        {end ? "DAY 4" : "DAY 3"}
-      </text>
-      {end ? (
-        <text y={150} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={70} fill="#fff" stroke={INK} strokeWidth={12} paintOrder="stroke">
-          STARTS NOW
-        </text>
-      ) : null}
-    </g>
-  );
-};
+// small chip, identical on every frame so it never breaks the loop
+const DayBadge: React.FC = () => (
+  <g transform="translate(180 130) scale(0.6)">
+    <rect x={-200} y={-74} width={400} height={130} rx={30} fill={GOLD} stroke={INK} strokeWidth={8} />
+    <text y={30} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={96} fill={INK}>
+      DAY 3
+    </text>
+  </g>
+);
 
 const CAPS: [string, number, string, boolean?][] = [
   ["96", 0, "96 COUNTRIES", true],
@@ -385,12 +396,13 @@ const CAPS: [string, number, string, boolean?][] = [
   ["taiwan", 16.9, "TAIWAN"],
   ["vietnam", 17.5, "VIETNAM"],
   ["tied", 17.9, "TIED FOR LAST", true],
-  ["all", 19, "ALL 4 SURVIVE", true],
+  ["last", 18.4, "ALL 4 SURVIVE", true],
   ["100", 20.5, "100 LEFT", true],
   ["comment", 21.9, "COMMENT A COUNTRY", true],
   ["tomorrow", 23.5, "TOMORROW"],
   ["50", 24, "50 MOST VOTED", true],
   ["disappear", 25, "= DELETED", true],
+  ["day", 25.8, "DAY 4 STARTS NOW", true],
 ];
 const CAP_T = CAPS.map(([w, after]) => TW(w, after));
 const Caption: React.FC<{ t: number }> = ({ t }) => {
@@ -398,7 +410,7 @@ const Caption: React.FC<{ t: number }> = ({ t }) => {
   CAP_T.forEach((x, j) => {
     if (t >= x - 0.05) i = j;
   });
-  if (i < 0 || t >= RESET - 0.2) return null;
+  if (i < 0) return null;
   const [, , txt, hot] = CAPS[i];
   const k = 0.85 + 0.15 * ease((t - CAP_T[i] + 0.05) / 0.12);
   return (
@@ -425,7 +437,7 @@ const SFX: [number, Sfx][] = [
   [WAVE_END - 0.4, "boom"],
   ...TIE.map(([, a]): [number, Sfx] => [a - 0.1, "tick"]),
   [SAVE_AT, "ding"],
-  [T.hundred - 0.1, "thud"],
+  [T.hundred + 0.35, "thud"],
   [T.comment - 0.2, "pop"],
   [T.tomorrow - 0.1, "swoosh"],
   [T.fifty, "thud"],
@@ -455,20 +467,25 @@ export const GeoShort4: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
           <Badge text="DAY 1" sub="NORTH KOREA: DELETED" fill={RED} ink="#fff" />
         </Pop>
         <Pop t={t} a={T.day2 - 0.1} b={T.india - 0.2} y={360}>
-          <Badge text={`${Math.round(7000 * ease((t - T.seven + 0.3) / 0.9)).toLocaleString("en-US")}+`} sub="VOTES ON DAY 2" />
+          <Badge text={`${Math.round(7000 * ease((t - T.day2 + 0.1) / (T.seven + 0.6 - T.day2))).toLocaleString("en-US")}+`} sub="VOTES ON DAY 2" />
         </Pop>
         <Board t={t} />
         <HostHow t={t} />
         <Left t={t} />
         <TieCard t={t} />
-        <Pop t={t} a={T.hundred - 0.15} b={T.comment - 0.15} y={420}>
+        <Pop t={t} a={T.hundred + 0.35} b={T.comment - 0.15} y={420}>
           <Badge text="100 LEFT" />
         </Pop>
         <CommentCard t={t} />
+        <YoursGone t={t} />
+        {/* the end card sits where frame 0's card sits, so the loop seam is just a text swap */}
+        <Pop t={t} a={RESET - 0.2} b={99} y={360}>
+          <Badge text="DAY 4" sub="STARTS NOW" />
+        </Pop>
         <Pop t={t} a={T.tomorrow - 0.1} b={RESET - 0.2} y={420}>
           <Badge text="TOMORROW" sub="50 MOST VOTED = DELETED" fill={RED} ink="#fff" />
         </Pop>
-        <DayBadge t={t} />
+        <DayBadge />
         <Caption t={t} />
       </svg>
       {audio ? <Audio src={staticFile("geo/short4-vo.wav")} /> : null}
