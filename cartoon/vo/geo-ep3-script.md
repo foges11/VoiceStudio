@@ -37,6 +37,24 @@ Let's start at the bottom. Take the seventy-four smallest economies on Earth. Ad
 
 Nigeria and Egypt, together, over three hundred million people. Eight hundred thirty billion. Elon wins by almost forty billion dollars. Deleted.
 
+Qatar hosted the World Cup. It built eight stadiums for one tournament. Two hundred three billion. Elon could pay for that four times. Deleted.
+
+> BUBBLE (Qatar chip): We built STADIUMS!
+
+New Zealand, two hundred seventy-three billion. They filmed Lord of the Rings there. One fortune to rule them all. Deleted.
+
+Greece, three hundred five. The country that invented democracy. And democracy says, deleted.
+
+Portugal, three hundred seventy-five billion. They have Ronaldo. Ronaldo is rich. Not this rich. Deleted.
+
+> BUBBLE (Portugal chip): SIUUU... no?
+
+Denmark, four hundred ninety-nine. The country that gave us LEGO. You could build a lot of LEGO with eight hundred sixty-nine billion dollars. Deleted.
+
+Bangladesh. Over one hundred seventy million people. Five hundred six billion. Over one hundred seventy million people, outvoted by one man. Deleted.
+
+Vietnam, five hundred forty-two. Thailand, five hundred ninety-nine. Austria, six hundred seventeen. Deleted, deleted, deleted.
+
 Norway has oil. A lot of oil. Six hundred fifty-two billion. Not enough. Deleted.
 
 > BUBBLE (Norway chip): But... the oil...
@@ -82,6 +100,8 @@ And Switzerland. The country of banks. The country where rich people keep their 
 Saudi Arabia survives. One point three four trillion. For now.
 
 Nineteen countries left.
+
+Quick warning before round three. The winner of this game is not decided by me. It's decided by you, at the very end. So stay till the end.
 
 ## Round 3: The top 10
 
@@ -154,7 +174,9 @@ Germany. The biggest economy in Europe. Five point four seven trillion. Deleted.
 
 > BUBBLE (Germany chip): Nein!
 
-Japan, four point three four. Deleted.
+Japan, four point three four. The country that gave us anime, bullet trains and the best vending machines on Earth. Deleted.
+
+> BUBBLE (Japan chip): Not the vending machines!
 
 The United Kingdom, four point two seven. Deleted.
 
