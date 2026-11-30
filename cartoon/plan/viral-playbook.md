@@ -104,6 +104,15 @@ Nobody runs a working daily comment-vote series (only dead 2-year-old attempts):
 - YouTube: vidIQ (channel connected 2026-11-30): vidiq_video_upload (URL) -> social_post_draft_create -> creator approves -> social_post_publish. Free plan: 3 uploads/day. Windsor YouTube uploads are always rate-limited; don't use them.
 - Neither tool can pin a comment; the creator pins it in the app.
 
+## Proactive research (creator rule, 2026-11-30)
+Always be researching what would grow the channel fastest, and say it unprompted. Before any plan or recommendation,
+check what the channels in our exact niche are doing (watchlist above) and the math behind each path. If something
+would work better than the current plan, lead with it and do it. Never wait for the creator to suggest it.
+
+## Main path (decided 2026-11-30)
+Long-form is the main monetization path: 4,000 hours = ~70K views on one 9-min video at ~40% retention, and 5 of 13
+niche channels got a 100K+ long-form in the last month. Shorts stay daily for subscribers and link to the newest long-form.
+
 ## Titles (creator rule)
 Never put emojis in titles, on any platform.
 
