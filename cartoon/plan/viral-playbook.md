@@ -109,6 +109,11 @@ Always be researching what would grow the channel fastest, and say it unprompted
 check what the channels in our exact niche are doing (watchlist above) and the math behind each path. If something
 would work better than the current plan, lead with it and do it. Never wait for the creator to suggest it.
 
+## Never copy a topic (proven 2026-11-30)
+"Who STOLE the Statue of Liberty? 194 Suspects" got 1M views; at least 7 copies of the same topic got 5-400 views.
+Texas / US-state-bigger is already done by 8+ channels. Use the same TYPE of video (familiar title pattern, so YouTube
+recommends it next to the hits) but a rule or story nobody has done. Search YouTube for the topic before scripting.
+
 ## Main path (decided 2026-11-30)
 Long-form is the main monetization path: 4,000 hours = ~70K views on one 9-min video at ~40% retention, and 5 of 13
 niche channels got a 100K+ long-form in the last month. Shorts stay daily for subscribers and link to the newest long-form.
