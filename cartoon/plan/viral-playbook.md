@@ -79,6 +79,11 @@ Lessons:
 - Sources listed under every video; a named host with running counters (countries left / people left).
 Our edge to keep: viewers vote in comments (the game), roasting host, character reactions. Don't copy their rules; find our own shocking comparisons.
 
+## Posting (what works)
+- Instagram: Windsor create_video_post with a public raw URL from the foges11/Videos- repo.
+- YouTube: vidIQ (channel connected 2026-11-30): vidiq_video_upload (URL) -> social_post_draft_create -> creator approves -> social_post_publish. Free plan: 3 uploads/day. Windsor YouTube uploads are always rate-limited; don't use them.
+- Neither tool can pin a comment; the creator pins it in the app.
+
 ## Titles (creator rule)
 Never put emojis in titles, on any platform.
 
