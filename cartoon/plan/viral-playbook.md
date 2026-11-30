@@ -79,6 +79,26 @@ Lessons:
 - Sources listed under every video; a named host with running counters (countries left / people left).
 Our edge to keep: viewers vote in comments (the game), roasting host, character reactions. Don't copy their rules; find our own shocking comparisons.
 
+## Watchlist: channels doing exactly our format (found 2026-11-30, YouTube search + public RSS)
+Median = median views of their last 15 uploads. Most launched Oct-Nov 2026: the format is exploding.
+| Channel | Subs | Median | Best recent |
+|---|---|---|---|
+| Signal & Nonsense (UCSC_ZYUB2_wqrpW_1R1ZpLQ) | 11.5K | 29K | Flag Has... 213K |
+| SoupapiYet (UCNt2i6B0_YjbEFe6j6wrjXg) | 7.7K | 26K | Flag Has... (8 Rules) 134K |
+| Stat Royale (UCiv8qFx3vkiJ0NB9MphhnMw) | 6.1K | 9.6K | 10 Island Rules 50K |
+| EvoMaps (UCVt3Yg2wxUHNRE-a3LcgN9g) | 4.5K | 32K | Line Touches 147K |
+| Panic Maps (UCEquzWGxmLCRr7U-lqLZW4w) | 4.2K | 3.9K | Line Touches 477K |
+| Untaleables (UCRVuZY2ZUsITRtme0lQJJAA) | 3.8K | 3K | Outside the Circle 131K |
+| Ground Truth (UCAuf1U4BVvhOW0NRWlhXI-A) | 1.2K | 21K | Lines Get Insane 75K |
+| Eight Billion Dots (UC37jMP9ak33zzT7-hxnJmLA) | 1.3K | 13K | US State Bigger 100K |
+| Map Pixel Animation (UCGk6FC7NZGlA2y9M1-1V4jw) | 1.5K | 4K | Outside the Zone 75K |
+| The Map Purge (UC_iJtnu31wfxggx8D5bRj1Q) | 1.5K | 5.3K | Name... 26K |
+| Map Survivors (UCfjCrVk3q6vyK7ba3Rourrw) | 495 | 4K | Canadian Province Bigger 104K |
+| BorderLore Official (UCPRGVCnQzKAyQJ9f0AwF_sQ) | 309 | 2.1K | Touch the Biggest Country 102K |
+| Map Specials (UCVEquP6b3OnmHz-oT8ja8nw) | 211 | 4K | Touch the Biggest Country 47K |
+Winning rules right now: a line/zone/circle/ball touches your country; flag has X; a state/province/city beats your country.
+Nobody runs a working daily comment-vote series (only dead 2-year-old attempts): that's our lane.
+
 ## Posting (what works)
 - Instagram: Windsor create_video_post with a public raw URL from the foges11/Videos- repo.
 - YouTube: vidIQ (channel connected 2026-11-30): vidiq_video_upload (URL) -> social_post_draft_create -> creator approves -> social_post_publish. Free plan: 3 uploads/day. Windsor YouTube uploads are always rate-limited; don't use them.
