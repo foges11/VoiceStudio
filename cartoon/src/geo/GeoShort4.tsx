@@ -10,13 +10,10 @@ import WORLD from "./world.json";
 import { FLAGS, Host, INK } from "./GeoCast";
 
 export const GS4_FPS = 30;
-export const GS4_FRAMES = Math.ceil(25.4 * GS4_FPS);
+export const GS4_FRAMES = Math.ceil(22.6 * GS4_FPS);
 const WORDS = WORDS_JSON as [string, number, number][];
 const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-// "after" hints are in the v1 voice timeline; v2 cut "All four survived barely" (1.39 s at 20.5 s) and sped up 4%
-const A = (x: number) => (x >= 20.5 ? x - 1.39 : x) / 1.04;
 const TW = (w: string, after = 0) => {
-  after = A(after);
   const x = WORDS.find((y) => y[1] >= after - 0.05 && (/^[0-9]+$/.test(n(w)) ? n(y[0]) === n(w) : n(y[0]).startsWith(n(w))));
   if (!x) throw new Error(`no word ${w}`);
   return x[1];
@@ -39,15 +36,10 @@ const ctr = (nm: string): [number, number] => {
 };
 
 const T = {
-  day1: TW("day"),
-  day2: TW("day", 4),
-  seven: TW("7"),
   india: TW("india"),
-  us: TW("us", 7.5),
-  angola: TW("angola", 8.9),
-  how: TW("angola", 9.8),
-  now: TW("now"),
-  goes: TW("goes"),
+  us: TW("us", 4),
+  angola: TW("angola"),
+  how: TW("angola", 6.2), // "Angola? How?"
   jamaica: TW("jamaica"),
   cuba: TW("cuba"),
   peru: TW("peru"),
@@ -57,14 +49,15 @@ const T = {
   taiwan: TW("taiwan"),
   vietnam: TW("vietnam"),
   tied: TW("tied"),
-  last: TW("last", 18),
+  last: TW("last"),
   hundred: TW("100"),
   comment: TW("comment"),
   tomorrow: TW("tomorrow"),
   fifty: TW("50"),
-  day4: TW("day", 25.5),
+  day4: TW("day", 20),
 };
-const RESET = T.day4 + 0.1; // map returns to the frame-0 look so the loop is seamless
+const RESET = T.day4 + 0.1;
+const GOES = T.jamaica - 0.15; // map returns to the frame-0 look so the loop is seamless
 
 // Day 2 result (creator's Instagram count, 7,460 comments): the 96 lowest go; map-visible ones listed by map name
 const DELETED = new Set([
@@ -94,14 +87,14 @@ const SAVE_AT = T.last; // "...tied for last": the four survive
 const WAVE_END = T.ghana + 0.5;
 const goneAt = (c: { n: string; r: number }) => {
   const m = NAMED.find(([k]) => k === c.n);
-  return m ? m[1] + 0.3 : T.goes + c.r * (WAVE_END - T.goes);
+  return m ? m[1] + 0.3 : GOES + c.r * (WAVE_END - GOES);
 };
 
 const fillOf = (c: (typeof WC)[number], t: number) => {
   const base = colorOf(c.g);
   if (c.n === "North Korea") return DEAD; // deleted on Day 1
   const blink = Math.sin(t * 10 + 1.2) > 0; // phase so frame 0 already shows red
-  if (t >= RESET || t < T.goes) return DELETED.has(c.g) && blink ? RED : base; // frame 0 and the end: the 96 flashing
+  if (t >= RESET || t < GOES) return DELETED.has(c.g) && blink ? RED : base; // frame 0 and the end: the 96 flashing
   if (DELETED.has(c.g)) {
     const g = goneAt(c);
     if (t >= g) return t < g + 0.12 ? "#fff" : DEAD;
@@ -126,12 +119,9 @@ const at = (nm: string, z: number): Cam => {
 const WIDE: Cam = { cx: 1000, cy: 470, z: 1.45 };
 const SHOTS: [number, Cam][] = [
   [0, WIDE],
-  [T.day1 - 0.2, at("North Korea", 6)],
-  [T.day2 - 0.2, WIDE],
   [T.india - 0.25, at("India", 3)],
   [T.us - 0.25, { cx: 450, cy: 345, z: 2.6 }], // lower 48 (the full bbox includes Alaska)
   [T.angola - 0.25, at("Angola", 4)],
-  [T.now - 0.2, { cx: 1000, cy: 520, z: 1.5 }],
   ...NAMED.map(([k, a]): [number, Cam] => [a - 0.25, at(k, k === "Jamaica" ? 7 : 4)]),
   [WAVE_END, { cx: 1000, cy: 520, z: 1.5 }],
   [T.guatemala - 0.3, { cx: 1035, cy: 430, z: 0.9 }], // all four tied countries in one frame (no whip-pans between them)
@@ -244,7 +234,7 @@ const Board: React.FC<{ t: number }> = ({ t }) => (
   <Pop t={t} a={T.india - 0.2} b={T.how - 0.1} y={430}>
     <rect x={-460} y={-200} width={920} height={420} rx={34} fill="#fff" stroke={INK} strokeWidth={8} />
     <text y={-140} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={44} fill="#6b7280">
-      MOST VOTES (DAY 2)
+      DAY 2: 7,000+ VOTES
     </text>
     {ROWS.map(([nm, v, flag, a], i) => {
       const k = ease((t - a + 0.1) / 0.3);
@@ -273,7 +263,7 @@ const Board: React.FC<{ t: number }> = ({ t }) => (
 
 // "Angola, I don't know how you did that": host roast
 const HostHow: React.FC<{ t: number }> = ({ t }) => {
-  const b = T.now - 0.1;
+  const b = T.jamaica - 0.35;
   if (t < T.how - 0.15 || t >= b) return null;
   const a = ease((t - T.how + 0.15) / 0.25) * clamp((b - t) / 0.2);
   return (
@@ -295,9 +285,9 @@ const HostHow: React.FC<{ t: number }> = ({ t }) => {
 // countries-left counter racing down while the bottom half goes dark
 const Left: React.FC<{ t: number }> = ({ t }) => {
   const b = T.guatemala - 0.2;
-  const v = Math.round(196 - 96 * clamp((t - T.goes) / (WAVE_END - T.goes)));
+  const v = Math.round(196 - 96 * clamp((t - GOES) / (WAVE_END - GOES)));
   return (
-    <Pop t={t} a={T.now - 0.1} b={b} y={330}>
+    <Pop t={t} a={T.jamaica - 0.35} b={b} y={330}>
       <Badge text={`${v} LEFT`} />
     </Pop>
   );
@@ -378,31 +368,28 @@ const DayBadge: React.FC = () => (
 const CAPS: [string, number, string, boolean?][] = [
   ["96", 0, "96 COUNTRIES", true],
   ["disappear", 1, "DISAPPEAR"],
-  ["day", 2, "DAY 1"],
-  ["north", 3, "NORTH KOREA: DELETED", true],
-  ["day", 4, "DAY 2"],
-  ["7", 4.5, "7,000+ VOTES", true],
-  ["india", 6, "INDIA CAME FIRST"],
-  ["us", 7.5, "THEN THE US"],
-  ["angola", 8.9, "THEN ANGOLA", true],
-  ["angola", 9.8, "HOW, ANGOLA?!", true],
-  ["now", 11.5, "BOTTOM HALF GOES", true],
-  ["jamaica", 12.5, "JAMAICA"],
-  ["cuba", 13.4, "CUBA"],
-  ["peru", 14, "PERU"],
-  ["ghana", 14.7, "GHANA"],
-  ["guatemala", 15.5, "GUATEMALA"],
-  ["luxembourg", 16.4, "LUXEMBOURG"],
-  ["taiwan", 16.9, "TAIWAN"],
-  ["vietnam", 17.5, "VIETNAM"],
-  ["tied", 17.9, "TIED FOR LAST", true],
-  ["last", 18.4, "ALL 4 SURVIVE", true],
-  ["100", 20.5, "100 LEFT", true],
-  ["comment", 21.9, "COMMENT A COUNTRY", true],
-  ["tomorrow", 23.5, "TOMORROW"],
-  ["50", 24, "50 MOST VOTED", true],
-  ["disappear", 25, "= DELETED", true],
-  ["day", 25.8, "DAY 4 STARTS NOW", true],
+  ["india", 2, "INDIA CAME FIRST"],
+  ["us", 4, "THEN THE US"],
+  ["angola", 5, "THEN ANGOLA", true],
+  ["angola", 6.2, "ANGOLA?!", true],
+  ["how", 7, "HOW?!", true],
+  ["jamaica", 7.5, "JAMAICA"],
+  ["cuba", 8, "CUBA"],
+  ["peru", 8.5, "PERU"],
+  ["ghana", 9, "GHANA"],
+  ["gone", 9.4, "GONE", true],
+  ["guatemala", 10, "GUATEMALA"],
+  ["luxembourg", 11, "LUXEMBOURG"],
+  ["taiwan", 11.5, "TAIWAN"],
+  ["vietnam", 12.4, "VIETNAM"],
+  ["tied", 12.9, "TIED FOR LAST", true],
+  ["survived", 14, "ALL 4 SURVIVE", true],
+  ["100", 14.8, "100 LEFT", true],
+  ["comment", 16.3, "COMMENT A COUNTRY", true],
+  ["tomorrow", 17.8, "TOMORROW"],
+  ["50", 18.4, "50 MOST VOTED", true],
+  ["disappear", 19.5, "= DELETED", true],
+  ["day", 20.3, "DAY 4 STARTS NOW", true],
 ];
 const CAP_T = CAPS.map(([w, after]) => TW(w, after));
 const Caption: React.FC<{ t: number }> = ({ t }) => {
@@ -426,13 +413,9 @@ type Sfx = "pop" | "zap" | "tick" | "thud" | "swoosh" | "ding" | "whoosh" | "boo
 const VOL: Record<Sfx, number> = { pop: 0.25, zap: 0.25, tick: 0.17, thud: 0.33, swoosh: 0.2, ding: 0.23, whoosh: 0.2, boom: 0.45, riser: 0.23 };
 const SFX: [number, Sfx][] = [
   [0, "riser"],
-  [T.day1 - 0.2, "whoosh"],
-  [T.day1 + 0.9, "thud"],
-  [T.day2 - 0.2, "whoosh"],
-  [T.seven, "tick"],
   ...ROWS.map(([, , , a]): [number, Sfx] => [a - 0.1, "pop"]),
   [T.how - 0.15, "thud"],
-  [T.now - 0.1, "swoosh"],
+  [T.jamaica - 0.35, "swoosh"],
   ...NAMED.flatMap(([, a]): [number, Sfx][] => [[a - 0.25, "whoosh"], [a + 0.3, "zap"]]),
   [WAVE_END - 0.4, "boom"],
   ...TIE.map(([, a]): [number, Sfx] => [a - 0.1, "tick"]),
@@ -460,14 +443,8 @@ export const GeoShort4: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
             <stop offset="1" stopColor="#1b1f2e" stopOpacity={0} />
           </linearGradient>
         </defs>
-        <Pop t={t} a={-1} b={T.day1 - 0.1} y={360}>
+        <Pop t={t} a={-1} b={T.india - 0.2} y={360}>
           <Badge text="96 COUNTRIES" sub="ABOUT TO DISAPPEAR" />
-        </Pop>
-        <Pop t={t} a={T.day1 - 0.1} b={T.day2 - 0.1} y={360}>
-          <Badge text="DAY 1" sub="NORTH KOREA: DELETED" fill={RED} ink="#fff" />
-        </Pop>
-        <Pop t={t} a={T.day2 - 0.1} b={T.india - 0.2} y={360}>
-          <Badge text={`${Math.round(7000 * ease((t - T.day2 + 0.1) / (T.seven + 0.6 - T.day2))).toLocaleString("en-US")}+`} sub="VOTES ON DAY 2" />
         </Pop>
         <Board t={t} />
         <HostHow t={t} />
