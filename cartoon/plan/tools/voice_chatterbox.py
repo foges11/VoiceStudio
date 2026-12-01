@@ -4,7 +4,8 @@ between paragraphs. No pitch or speed changes: the creator found deeper/slower "
 Setup (CPU, ~5 min per Short, ~1 h per long-form):
   uv venv --python 3.11 venv && uv pip install --python venv/bin/python chatterbox-tts "setuptools<81"
   (download.pytorch.org is blocked here; the PyPI torch wheel works on CPU)
-Usage: HF_HUB_DISABLE_XET=1 venv/bin/python voice_chatterbox.py script.txt out.wav 0.7 0.4
+Usage: HF_HUB_DISABLE_XET=1 /opt/cfm/cb/bin/python voice_chatterbox.py script.txt out.wav 0.7 0.4
+The voicestudio environment setup script installs it at /opt/cfm/cb and Whisper at /opt/cfm/wh in every new session.
 After: clean (highpass 70, compressor, loudnorm -16), transcribe with two Whisper models, and cut stray sounds
 (it sometimes adds an "mmm"/breath after short lines; find it in the transcript and cut at the silences around it)."""
 import sys, re, time, torch, torchaudio as ta
