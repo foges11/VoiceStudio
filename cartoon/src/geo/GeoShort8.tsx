@@ -1,6 +1,7 @@
 // Geo Short 8 (vertical): GTA 6 hours-of-work, satellite look (A/B test against GeoShort7's flat cartoon map).
 // New script and order (opens on India's 57 h), new visuals: NASA Blue Marble warped to the map's Robinson projection
 // (plan/tools/make_sat.py -> public/geo/sat-robinson.jpg), tilted camera, glowing countries, glass stat cards.
+// Hook (creator pick): "How many hours would you have to work to buy GTA 6?" then India lights up.
 // Data + sources: plan/gta-short-data.md. No game art, logo or footage. Ends on the frame-0 shot so it loops.
 import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
@@ -30,7 +31,7 @@ const ctr = (nm: string): [number, number] => {
 const heat = (h: number) => (h < 8 ? "#3dff7a" : h < 15 ? "#ffd84a" : h < 40 ? "#ff9a3d" : "#ff4b4b");
 
 const T = {
-  india: 0,
+  india: TW("india"),
   brazil: TW("brazil"),
   mexico: TW("mexico"),
   turkey: TW("turkey"),
@@ -91,8 +92,7 @@ const litOf = (k: string, t: number) => {
   const next = i + 1 < BEATS.length ? BEATS[i + 1][3] - 0.3 : ALL;
   const own = clamp((t - (at - 0.15)) / 0.25) * clamp((next + 0.1 - t) / 0.25);
   const wide = t >= ALL + 0.3 && t < LOOP - 0.5 ? clamp((t - ALL - 0.3) / 0.3) : 0;
-  const loop = k === "India" && t >= LOOP - 0.4 ? clamp((t - LOOP + 0.4) / 0.25) : 0;
-  return Math.max(i === 0 && t < 0.01 ? 1 : own, wide, loop);
+  return Math.max(own, wide);
 };
 
 const MapPlane: React.FC<{ t: number }> = ({ t }) => {
@@ -175,13 +175,12 @@ const Title: React.FC = () => (
 );
 
 const Card: React.FC<{ t: number }> = ({ t }) => {
-  const loop = t >= LOOP - 0.4;
-  const i = loop ? 0 : beatAt(t);
-  if (i < 0 || (t >= ALL - 0.1 && !loop)) return null;
+  const i = beatAt(t);
+  if (i < 0 || t >= ALL - 0.1) return null;
   const [k, label, h, at] = BEATS[i];
-  const a = loop ? LOOP - 0.4 : Math.max(0, at - 0.15);
-  const o = i === 0 && !loop ? 1 : ease(clamp((t - a) / 0.25));
-  const count = i === 0 ? h : h * ease(clamp((t - a) / 0.6)); // frame 0 shows India's number at once
+  const a = Math.max(0, at - 0.15);
+  const o = ease(clamp((t - a) / 0.25));
+  const count = h * ease(clamp((t - a) / 0.6));
   const col = heat(h);
   return (
     <div
@@ -208,6 +207,23 @@ const Card: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ fontFamily: "Poppins", fontWeight: 800, color: "#fff" }}>
         <div style={{ fontSize: 46, letterSpacing: 2, opacity: 0.92 }}>{label}</div>
         <div style={{ fontSize: 98, lineHeight: 0.95, color: col, textShadow: `0 0 26px ${col}` }}>{`${count.toFixed(h % 1 ? 1 : 0)} HRS`}</div>
+      </div>
+    </div>
+  );
+};
+
+const HookCard: React.FC<{ t: number }> = ({ t }) => {
+  const on = t < T.india - 0.15 || t >= LOOP - 0.4;
+  if (!on) return null;
+  const o = t < T.india - 0.15 ? clamp((T.india - 0.15 - t) / 0.2) : ease(clamp((t - LOOP + 0.4) / 0.25));
+  const pulse = 1 + 0.04 * Math.sin(t * 9);
+  return (
+    <div style={{ position: "absolute", left: 540 - 300, top: 1230, width: 600, height: 210, borderRadius: 38, background: "linear-gradient(160deg, rgba(30,40,70,0.82), rgba(8,14,32,0.88))", border: "3px solid rgba(255,255,255,0.55)", boxShadow: "0 20px 50px rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center", gap: 26, opacity: o, transform: `scale(${pulse})`, fontFamily: "Poppins", fontWeight: 800 }}>
+      <div style={{ fontSize: 120, lineHeight: 1, color: "#ffd84a", textShadow: "0 0 30px rgba(255,216,74,0.8)" }}>?</div>
+      <div style={{ color: "#fff", fontSize: 64, lineHeight: 1.0 }}>
+        YOUR
+        <br />
+        <span style={{ color: "#ffd84a", textShadow: "0 0 26px rgba(255,216,74,0.7)" }}>HOURS</span>
       </div>
     </div>
   );
@@ -270,7 +286,8 @@ const CommentCard: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const CAPS: [number, string][] = [
-  [0, "INDIA: 57 HOURS"],
+  [0, "HOW MANY HOURS FOR YOU?"],
+  [T.india, "INDIA: 57 HOURS"],
   [T.brazil, "BRAZIL: 53"],
   [T.mexico, "MEXICO: 38"],
   [T.turkey, "TURKEY: 27"],
@@ -281,7 +298,7 @@ const CAPS: [number, string][] = [
   [TW("price", T.same) - 0.3, "DIFFERENT PRICE"],
   [T.where, "WHAT DOES IT COST YOU?"],
   [T.comment, "COMMENT YOUR COUNTRY"],
-  [LOOP - 0.4, "INDIA: 57 HOURS"],
+  [LOOP - 0.4, "HOW MANY HOURS FOR YOU?"],
 ];
 const Caption: React.FC<{ t: number }> = ({ t }) => {
   let i = -1;
@@ -301,7 +318,8 @@ const Caption: React.FC<{ t: number }> = ({ t }) => {
 type Sfx = "pop" | "zap" | "tick" | "thud" | "swoosh" | "ding" | "whoosh" | "boom" | "riser";
 const VOL: Record<Sfx, number> = { pop: 0.25, zap: 0.25, tick: 0.17, thud: 0.33, swoosh: 0.2, ding: 0.23, whoosh: 0.2, boom: 0.45, riser: 0.23 };
 const SFX: [number, Sfx][] = [
-  [0, "thud"],
+  [0, "riser"],
+  [T.india - 0.1, "thud"],
   ...BEATS.slice(1).flatMap(([, , , a]): [number, Sfx][] => [[a - 0.35, "whoosh"], [a - 0.1, "pop"]]),
   [ALL, "boom"],
   [T.comment - 0.1, "ding"],
@@ -321,6 +339,7 @@ export const GeoShort8: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
       {/* wide shot: the whole map can't fill a 9:16 frame, so frame it as a band with dark space above and below */}
       <AbsoluteFill style={{ opacity: clamp((t - ALL) / 0.4) * clamp((LOOP - 0.5 - t) / 0.4), background: "linear-gradient(180deg, #020a1c 0%, #020a1c 25%, rgba(2,10,28,0) 31%, rgba(2,10,28,0) 72%, #020a1c 78%, #020a1c 100%)" }} />
       <Title />
+      <HookCard t={t} />
       <Card t={t} />
       <SameGame t={t} />
       <CommentCard t={t} />
