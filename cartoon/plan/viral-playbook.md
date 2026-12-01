@@ -109,6 +109,30 @@ Always be researching what would grow the channel fastest, and say it unprompted
 check what the channels in our exact niche are doing (watchlist above) and the math behind each path. If something
 would work better than the current plan, lead with it and do it. Never wait for the creator to suggest it.
 
+## Long-form winning formula (vidIQ analysis of the 12 best competitor long-forms, Dec 1 2026)
+Data: Signal & Nonsense (Grandpa's Birthday 272K, Ocean Dropped 120m 253K, World Sized by McDonald's 222K);
+EvoMaps (Line Touches 148K, Pyramid Heist 74K, Stole Eiffel Tower 71K); SoupapiYet (Country Has NO Flag... So He Stole
+Everyone's 239K, 9 Countries One Is a CHEATER 168K, DELETED If Its Flag Has... 134K); Ground Truth (Every Country Goes to
+War 145K, 6 Continents Go to War 124K, Line Touches 75K). Ground Truth has 1.2K subs: channel size doesn't matter, structure does.
+- Every winner is 6-14 min, character-driven, with a COMPLETE payoff in one video. None end on "comment to continue".
+- Titles, 3 templates: A) Deletion + survivor "If ___, Your Country Is DELETED (Only 1 Survives)". B) Story + mystery
+  "9 Countries Entered the Games... But One Is a CHEATER" (one character, one weird problem, "except/but one").
+  C) What if + real number "What If the Ocean Dropped 120 Meters?". (Our rule still stands: no emojis in titles.)
+- Hook: 0-3 s visual shock or a character in trouble; 3-15 s open loop with an explicit promise ("stay till the end to
+  see..."); 15-30 s personal stake + the one rule. Comment CTA early ("comment your country now").
+- 7-beat script: 1 hook (0:00-0:30) / 2 setup: meet 3-5 countryballs BY ACTION, each with a stereotype voice
+  (USA loud, Japan exactly on time, Canada sorry, Brazil five World Cups) / 3 the rule + first deletion, no mercy /
+  4 escalation rounds, something disappears every 30-45 s, no dead air / 5 midpoint twist (a favorite dies, or the rule
+  gets more brutal) / 6 final round: 2-3 left, slow down, build tension / 7 payoff + an emotional closing line
+  ("A medal you cheat for is heavy..."), then a comment question.
+- Characters, not maps: each countryball has a voice and a stereotype people recognize; when it fails it's funny and shareable.
+- Title + thumbnail = same promise: big emotional countryball face (crying, shocked), the title's character on it,
+  or a map half greyed out with one country highlighted and "ONLY 1 SURVIVES".
+- Checklist before posting a long-form: template title / hook + open loop + comment CTA in 15 s / 5 countryballs with
+  distinct voices / 6-8 rounds 30-45 s apart / a big favorite dies mid-video / emotional final line, not just a winner /
+  thumbnail map + emotional face / 7-9 min / pinned comment "What country were you rooting for?".
+- vidIQ cadence suggestion: daily Short (top of funnel) + long-form 3x a week (Mon/Wed/Fri), each a complete game.
+
 ## Never copy a topic (proven 2026-11-30)
 "Who STOLE the Statue of Liberty? 194 Suspects" got 1M views; at least 7 copies of the same topic got 5-400 views.
 Texas / US-state-bigger is already done by 8+ channels. Use the same TYPE of video (familiar title pattern, so YouTube
