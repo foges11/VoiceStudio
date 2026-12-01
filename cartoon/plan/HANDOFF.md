@@ -18,3 +18,5 @@ Read this, then viral-playbook.md (all rules), then competitors.md if researchin
   plan/tools/words.py (HF_HUB_DISABLE_XET=1, small.en + base.en) -> src/geo/shortN-words.json. SFX: python3 plan/tools/make_sfx.py public/geo/sfx.
 - vidIQ credits: 4 left until Dec 16 (analytics blocked; uploads/drafts/publish are free). Windsor read history = last 30 days.
 - Videos- repo: this session pushes to branch claude/channel-ops-playbook-499que; raw URL uses that branch name instead of main.
+- Dec 1: creator ENDED the "Which Country Gets Deleted" daily series after Day 4 ("it calmed down": Day 1 71K, Day 2 37K, Day 3 14K views). Calendar Day 5-10 rows marked dropped.
+- Satellite look (creator asked for "high quality vids like this"): src/geo/SatLook.tsx test + plan/tools/make_sat.py (world.json is ROBINSON, not Miller). Not used in a posted video yet.
