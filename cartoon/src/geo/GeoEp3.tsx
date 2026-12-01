@@ -1063,14 +1063,14 @@ const BUBBLES: Bubble[] = [
   b("HOST", "b_ind", "TEN PEOPLE. 280 MILLION. DO THE MATH.", 2),
   b("CANADA", "b_can", "SORRY. I MEAN, WAIT, WE'RE SORRY?"),
   b("ITALY", "b_ita", "MAMMA MIA."),
-  b("RUSSIA", "b_rus", "SIXTY BILLION. COUNT IT."),
+  b("RUSSIA", "b_rus", "I'VE SURVIVED WORSE."),
   b("HOST", "b_party", "TWENTY PEOPLE. THAT'S A SMALL BIRTHDAY PARTY."),
   b("FRANCE", "b_fra", "ZUT ALORS."),
   b("INDIA", "b_india", "FINALLY."),
   b("HOST", "b_yacht", "EVERY YACHT. EVERY PRIVATE JET. EVERY GOLD TOILET."),
   b("GERMANY", "b_ger", "NEIN!"),
   b("JAPAN", "b_jap", "NOT THE VENDING MACHINES!"),
-  b("INDIA", "b_india2", "I WAS SO CLOSE."),
+  b("INDIA", "b_india2", "1.4 BILLION OF US. THIS IS RIGGED."),
   b("USA", "b_usa", "IS THAT ALL YOU GOT?"),
   b("CHINA", "b_chn", "NEXT YEAR?! THAT'S NOT FAIR!"),
   b("USA", "b_usaw", "U! S! A!", 1),
@@ -1333,6 +1333,7 @@ export const GeoEp3: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
         <Pill t={t} a={C.two - 0.1} b={C.china - 0.2} text="AND THEN THERE WERE TWO" />
         <Pill t={t} a={C.over190} b={C.fin - 0.5} text="190+ STARTED. 2 LEFT." />
         <Pill t={t} a={C.survives} b={C.thing - 0.3} text="ONLY 1 SURVIVES" />
+        <Pill t={t} a={OUT.CANADA + 0.9} b={C.brazil + 0.6} y={170} text="CANADA FANS: COMMENT IF YOU'RE MAD" color={RED} ink="#fff" />
         <Quote t={t} />
         <Ask t={t} />
         <BagSpeaker t={t} />

@@ -15,11 +15,6 @@ const colorOf = (g: string) => COLORS[[...g].reduce((a, ch) => (a * 31 + ch.char
 const WC = WORLD.c as { g: string; lo: string }[];
 const G = GDP_MAP as Record<string, number | null>;
 
-const Outline: React.FC<{ x: number; y: number; size: number; fill: string; children: string }> = ({ x, y, size, fill, children }) => (
-  <text x={x} y={y} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={size} fill={fill} stroke={INK} strokeWidth={size * 0.16} paintOrder="stroke" strokeLinejoin="round">
-    {children}
-  </text>
-);
 
 const Bill: React.FC<{ x: number; y: number; r: number; s?: number }> = ({ x, y, r, s = 1 }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
@@ -36,7 +31,7 @@ const Rocket: React.FC<{ x: number; y: number; r: number; s: number }> = ({ x, y
     <path d="M -40 10 L -70 60 L -38 40 Z M 40 10 L 70 60 L 38 40 Z" fill={RED} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
   </g>
 );
-const HEAD: Record<string, [string, string]> = { a: ["ELON", "> NORWAY?!"], b: ["ELON", "> 170+ COUNTRIES?!"], c: ["ONLY 1", "SURVIVES"] };
+const HEAD: Record<string, [string, string]> = { a: ["ELON", "> NORWAY?!"], b: ["POORER", "= DELETED"], c: ["ONLY 1", "SURVIVES"] };
 
 export const GeoThumb3: React.FC<{ variant?: "a" | "b" | "c" }> = ({ variant = "a" }) => {
   const ready = useFonts();
@@ -61,9 +56,9 @@ export const GeoThumb3: React.FC<{ variant?: "a" | "b" | "c" }> = ({ variant = "
         </defs>
         <rect width={1920} height={1080} fill="url(#v3)" />
 
-        <text x={960} y={190} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={variant === "a" ? 200 : 150} stroke={INK} strokeWidth={variant === "a" ? 30 : 24} paintOrder="stroke" strokeLinejoin="round">
-          <tspan fill={GOLD}>{HEAD[variant][0]}</tspan>
-          <tspan fill="#fff"> {HEAD[variant][1]}</tspan>
+        <text x={960} y={190} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={variant === "c" ? 150 : 200} stroke={INK} strokeWidth={variant === "c" ? 24 : 30} paintOrder="stroke" strokeLinejoin="round">
+          <tspan fill={variant === "b" ? "#fff" : GOLD}>{HEAD[variant][0]}</tspan>
+          <tspan fill={variant === "b" ? RED : "#fff"}> {HEAD[variant][1]}</tspan>
         </text>
         {/* gold glow + money raining behind the bag */}
         <circle cx={540} cy={680} r={360} fill="url(#glow3)" />
