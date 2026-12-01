@@ -139,8 +139,7 @@ Competitors' long-form avg: Signal 36K, SoupapiYet 33K, EvoMaps 31K, Ground Trut
 format; our Shorts are the discovery engine. Our long-form problem is FORMAT, not length (6-10 min is right; don't chase length).
 - Titles: must contain "YOUR"; the rule must feel SURVIVABLE (a rule that obviously kills ~190 countries tells viewers
   they're already dead, so they don't click). Story titles (Template B) beat rule titles for 3 of 4 channels.
-  vidIQ suggests a "| Countryballs" / "(Map Animation)" suffix — CREATOR RULE OVERRIDES: no "| Countryballs" in titles
-  (creator rejected it), no emojis.
+  Long-form titles end with "| Countryballs" (creator approved Dec 1 2026, reversing the earlier no-suffix rule). No emojis.
 - Thumbnail template to lock: 2-4 huge words top-left/centre, thick black outline, NO box/badge; ONE giant countryball
   with extreme emotion (crying, sweating, X-eyes, sparkle-eyes), ~45% of frame height; bright cyan sky + cartoon world map
   half greyed out (or a fully painted scene); optional rule equation "[RULE] = DELETED" white then red; optional small
