@@ -9,6 +9,7 @@ import { clamp, ease, inOut } from "../coinflip/Ep1Test";
 import WORDS_JSON from "./short5-words.json";
 import WORLD from "./world.json";
 import { INK } from "./GeoCast";
+import { FlagFill, useFlags } from "./MapFlags";
 
 export const GS5_FPS = 30;
 export const GS5_FRAMES = Math.ceil(24.4 * GS5_FPS);
@@ -153,6 +154,10 @@ const MapLayer: React.FC<{ t: number }> = ({ t }) => {
       {WC.map((c, i) => (
         <path key={i} d={hi ? c.d : c.lo} fill={fillOf(c, t)} stroke={INK} strokeWidth={1.4 / cam.z} strokeLinejoin="round" />
       ))}
+      {/* the survivors wear their flags from "only 44 survive" until the loop reset */}
+      {t >= T.only - 0.1 && t < RESET
+        ? WC.map((c, i) => (LAND.has(c.n) ? <FlagFill key={`f${i}`} c={c} i={i} hi={hi} prefix="s5" opacity={ease((t - T.only + 0.1) / 0.4) * clamp((RESET - t) / 0.3)} stroke={INK} strokeWidth={1.4 / cam.z} /> : null))
+        : null}
       {/* Switzerland and Austria outlined gold: Liechtenstein's only neighbours, both landlocked too */}
       {lieA > 0
         ? WC.filter((c) => c.n === "Switzerland" || c.n === "Austria").map((c, i) => (
@@ -301,6 +306,7 @@ const SFX: [number, Sfx][] = [
 
 export const GeoShort5: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
   const ready = useFonts();
+  useFlags([...LAND]);
   const f = useCurrentFrame();
   const t = f / GS5_FPS;
   if (!ready) return <AbsoluteFill style={{ background: "#2a6fb0" }} />;

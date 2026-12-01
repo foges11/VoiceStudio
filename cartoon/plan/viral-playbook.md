@@ -107,6 +107,14 @@ Nobody runs a working daily comment-vote series (only dead 2-year-old attempts):
 Kokoro am_michael ("super smooth"; the faster, more energetic voices felt rushed), speed 1.12, Apache-2.0 licensed.
 Generator: plan/tools/voice.py. Never clone the CapCut voice (it's licensed to CapCut and modeled on a real person).
 Known fixes: write "Elon" as "Eelon". Every generated voice is transcribed and fixed before use.
+v2 (creator: v1 "very robotic, all one phrase"): plan/tools/voice.py speaks each sentence separately and joins them
+with real pauses (0.3 s after a period, 0.38 after a question, 0.52 between paragraphs; force one with [pause 0.8]).
+Scripts for this voice: short sentences, one idea each, paragraph breaks where a beat should land.
+
+## Flags on the map (creator request, Dec 1 2026)
+Countries the video is about wear their real flag inside their shape (src/geo/MapFlags.tsx: FlagFill + useFlags;
+flag-icons, MIT, all 233 map countries mapped in flag-codes.json). Use it on survivors, featured countries and
+close-ups; keep plain colours for the mass of countries in wide shots so the map stays readable.
 
 ## Posting (what works)
 - Instagram: Windsor create_video_post with a public raw URL from the foges11/Videos- repo.
