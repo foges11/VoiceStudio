@@ -3,7 +3,7 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { useFonts } from "../inkbeat/core/frame";
 import WORLD from "./world.json";
-import { Beret, Cowboy, Face, FLAGS, Headband, Host, INK, Mood, PartyHat, Ushanka } from "./GeoCast";
+import { Cowboy, Face, FLAGS, Headband, Host, INK, Mood, PartyHat } from "./GeoCast";
 
 const GOLD = "#f5c518";
 const COLORS = ["#f6c344", "#7cc56b", "#ff9b71", "#b590e0", "#4fc1a6", "#f7a1c4", "#e8d36a", "#8fd0ff"];
@@ -44,35 +44,27 @@ export const GeoPfp: React.FC = () => {
 
 export const GeoBanner: React.FC = () => {
   const ready = useFonts();
-  if (!ready) return <AbsoluteFill style={{ background: "#2a6fb0" }} />;
+  if (!ready) return <AbsoluteFill style={{ background: "#2fb7f5" }} />;
   return (
-    <AbsoluteFill style={{ background: "#2a6fb0" }}>
+    <AbsoluteFill style={{ background: "#2fb7f5" }}>
       <svg width={2560} height={1440} viewBox="0 0 2560 1440">
+        {/* bright cyan ocean + a bright map, a few countries already deleted */}
         <g transform="translate(1280 720) scale(1.55) translate(-960 -500)">
           {WC.map((c, i) => (
-            <path key={i} d={c.lo} fill={rnd(i) < 0.3 ? "#3b4263" : COLORS[Math.floor(rnd(i + 3) * COLORS.length)]} stroke={INK} strokeWidth={1.2} />
+            <path key={i} d={c.lo} fill={rnd(i) < 0.18 ? "#3b4263" : COLORS[Math.floor(rnd(i + 3) * COLORS.length)]} stroke={INK} strokeWidth={1.2} />
           ))}
         </g>
-        <rect width={2560} height={1440} fill="#1b1f2e" opacity={0.35} />
-        {/* safe area: x 507..2053, y 508..931 */}
-        <g transform="translate(640 745) scale(0.85)">
-          <Host x={0} y={0} label={false} />
-        </g>
-        <text x={1320} y={690} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={120} fill="#fff" stroke={INK} strokeWidth={18} paintOrder="stroke">
-          COINFLIP MIND
+        {/* soft band behind the safe area so the words and faces pop */}
+        <rect x={0} y={480} width={2560} height={480} fill="#0f2f55" opacity={0.42} />
+        {/* safe area (visible on every device): x 507..2053, y 508..931 */}
+        <text x={1280} y={590} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={92} stroke={INK} strokeWidth={18} paintOrder="stroke" strokeLinejoin="round">
+          <tspan fill="#fff">YOU DECIDE </tspan>
+          <tspan fill={GOLD}>WHO GETS DELETED</tspan>
         </text>
-        <g transform="translate(1320 790)">
-          <rect x={-470} y={-52} width={940} height={96} rx={48} fill={GOLD} stroke={INK} strokeWidth={8} />
-          <text y={18} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={46} fill={INK}>
-            YOU DECIDE WHICH COUNTRY SURVIVES
-          </text>
-        </g>
-        <Head x={1950} y={620} s={0.6} flag="FRANCE" mood="smug" prop={Beret} rot={8} />
-        <Head x={2000} y={840} s={0.5} flag="BRAZIL" mood="happy" prop={PartyHat} rot={-10} />
-        <Head x={1880} y={860} s={0.44} flag="USA" mood="cool" prop={Cowboy} rot={6} />
-        {/* outside the safe area: only visible on wide screens */}
-        <Head x={2250} y={560} s={0.55} flag="JAPAN" mood="shocked" prop={Headband} rot={-8} />
-        <Head x={330} y={600} s={0.55} flag="RUSSIA" mood="angry" prop={Ushanka} rot={10} />
+        <Head x={830} y={838} s={0.9} flag="USA" mood="cool" prop={Cowboy} rot={-6} />
+        <Head x={1130} y={838} s={0.9} flag="INDIA" mood="angry" rot={4} />
+        <Head x={1430} y={838} s={0.9} flag="BRAZIL" mood="happy" prop={PartyHat} rot={-4} />
+        <Head x={1730} y={838} s={0.9} flag="JAPAN" mood="shocked" prop={Headband} rot={6} />
       </svg>
     </AbsoluteFill>
   );
