@@ -32,6 +32,10 @@ Contrast: the finance shorts were explainers (we talk, viewer listens), had a sl
 15. **A clean voice.** Fix CapCut misreads before anything else (spell numbers as words; splice a bad word from elsewhere in the take).
 16. **Cross-link.** Setting the long-form as the Short's related video sent viewers to the long-form.
 
+## Rule: every deliverable (video, thumbnail, banner, title) is checked against the LATEST playbook rules before sending
+When new rules arrive, re-check everything already made against them before sending anything else. Thumbnails:
+2-4 huge words, no box, one giant extreme face ~45% of height, bright cyan map half greyed, no logo.
+
 ## Rule: nothing is sent to the creator until it passes this checklist
 Run it on the rendered file (stills at each beat, voice transcription, audio peaks, flicker scan).
 Fix every failure first, then send with a one-line pass report.
