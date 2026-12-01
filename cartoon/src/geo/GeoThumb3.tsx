@@ -36,7 +36,7 @@ const Rocket: React.FC<{ x: number; y: number; r: number; s: number }> = ({ x, y
     <path d="M -40 10 L -70 60 L -38 40 Z M 40 10 L 70 60 L 38 40 Z" fill={RED} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
   </g>
 );
-const HEAD: Record<string, [string, string]> = { a: ["ELON", "> NORWAY?!"], b: ["ELON", "> 170+ COUNTRIES?!"], c: ["1 MAN", "vs THE WORLD"] };
+const HEAD: Record<string, [string, string]> = { a: ["ELON", "> NORWAY?!"], b: ["ELON", "> 170+ COUNTRIES?!"], c: ["ONLY 1", "SURVIVES"] };
 
 export const GeoThumb3: React.FC<{ variant?: "a" | "b" | "c" }> = ({ variant = "a" }) => {
   const ready = useFonts();

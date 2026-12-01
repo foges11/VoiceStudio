@@ -33,6 +33,8 @@ const TW = (w: string, after: number) => {
   if (!x) throw new Error(`no word "${w}" after ${after}`);
   return x[1];
 };
+// cues written before the pickup line ("Comment your country right now...", 4.68 s at 14.2 s) was spliced in
+const TL = (w: string, after: number) => TW(w, after > 14.2 ? after + 4.68 - 0.45 : after); // -0.45: the re-transcription of the spliced take drifts a little
 
 const RED = "#e8423a";
 const GOLD = "#f5c518";
@@ -43,136 +45,144 @@ const PAPER = "#eef4ff";
 
 // ------------------------------------------------------------------ cues (after = time in the unpaused take)
 const C = {
-  man: TW("man", 0),
-  richer: TW("elon", 2),
-  small: TW("small", 7),
-  almost: TW("almost", 9),
-  gone0: TW("gone", 10.5),
-  find: TW("find", 11),
-  host: TW("im", 14.5),
-  every: TW("every", 17.8),
-  pile: TW("pile", 18.9),
-  other: TW("other", 21),
-  bigger: TW("bigger", 26),
-  fair: TW("quick", 27.5),
-  fortune: TW("fortune", 28.8),
-  economy: TW("economy", 31),
-  wild: TW("wild", 38.5),
-  r1: TW("round", 40.2),
-  elon1: TW("869", 42.5),
-  gone1: TW("gone", 48),
-  take: TW("take", 50.5),
-  combined: TW("combined", 56.8),
-  nigeria: TW("nigeria", 59.5),
-  d_ne: TW("deleted", 67.5),
-  qatar: TW("qatar", 68.3),
-  d_qa: TW("deleted", 76),
-  nz: TW("new", 76.6),
-  d_nz: TW("deleted", 82),
-  greece: TW("greece", 82.8),
-  d_gr: TW("deleted", 87.5),
-  portugal: TW("portugal", 88.7),
-  d_pt: TW("deleted", 94.7),
-  denmark: TW("denmark", 95.5),
-  d_dk: TW("deleted", 103.4),
-  bangla: TW("bangladesh", 104),
-  d_bd: TW("deleted", 113),
-  vietnam: TW("vietnam", 113.8),
-  thailand: TW("thailand", 115.6),
-  austria: TW("austria", 118.2),
-  d_vn: TW("deleted", 120.3),
-  d_th: TW("deleted", 121.1),
-  d_at: TW("deleted", 121.9),
-  norway: TW("norway", 122.6),
-  d_no: TW("deleted", 127.9),
-  uae: TW("united", 128.7),
-  dubai: TW("dubai", 130.6),
-  d_ae: TW("deleted", 134),
-  singapore: TW("singapore", 137.1),
-  ireland: TW("ireland", 138.9),
-  d_sg: TW("gone", 140.7),
-  d_ie: TW("gone", 141.7),
-  close: TW("now", 142.3),
-  sweden: TW("sweden", 143.7),
-  israel: TW("israel", 145.5),
-  argentina: TW("argentina", 148),
-  d_three: TW("deleted", 151),
-  closest: TW("closest", 152.9),
-  belgium: TW("belgium", 154.7),
-  short96: TW("96", 157.9),
-  waffles: TW("waffles", 160.6),
-  over170: TW("over", 166),
-  d_r1: TW("deleted", 167.5),
-  left22: TW("22", 170.9),
-  taiwan: TW("taiwan", 174.1),
-  r2: TW("round", 182.2),
-  bezos: TW("jeff", 184.4),
-  together2: TW("together", 187),
-  d_tw: TW("deleted", 195),
-  poland: TW("poland", 196),
-  d_pl: TW("deleted", 200.4),
-  swiss: TW("switzerland", 201.1),
-  d_ch: TW("deleted", 207.2),
-  saudi: TW("saudi", 211.3),
-  left19: TW("19", 214.8),
-  warning: TW("quick", 216),
-  r3: TW("round", 224.1),
-  musk3: TW("musk", 227),
-  buffett: TW("buffett", 235.2),
-  top10: TW("2", 237.2),
-  elevator: TW("10", 238.9),
-  saudi3: TW("saudi", 243.9),
-  d_sa: TW("deleted", 247.8),
-  neth: TW("netherlands", 248.5),
-  d_nl: TW("deleted", 249.9),
-  indo: TW("indonesia", 250.6),
-  turkey: TW("turkey", 258.4),
-  spain: TW("spain", 260.5),
-  australia: TW("australia", 263),
-  mexico: TW("mexico", 265),
-  korea: TW("south", 267),
-  d_five: TW("gone", 269.1),
-  canada: TW("canada", 269.7),
-  d_ca: TW("deleted", 275),
-  brazil: TW("brazil", 275.7),
-  d_br: TW("deleted", 277.6),
-  italy: TW("italy", 278.6),
-  d_it: TW("deleted", 283.1),
-  shock: TW("shock", 286.7),
-  russia: TW("russia", 287.1),
-  left8: TW("8", 296),
-  r4: TW("round", 302.8),
-  club: TW("20", 305.1),
-  pile4: TW("3", 312.2),
-  russia4: TW("russia", 313.7),
-  d_ru: TW("deleted", 318),
-  france: TW("france", 318.8),
-  d_fr: TW("deleted", 323.8),
-  india4: TW("india", 325.5),
-  japan4: TW("japan", 334.3),
-  uk4: TW("united", 336.8),
-  left6: TW("6", 340.5),
-  r5: TW("round", 342.1),
-  every5: TW("every", 343.7),
-  pile5: TW("20", 349.7),
-  germany: TW("germany", 351.8),
-  d_de: TW("deleted", 355.6),
-  japan: TW("japan", 356.3),
-  d_jp: TW("deleted", 362.9),
-  uk: TW("united", 363.5),
-  d_uk: TW("deleted", 365.7),
-  india: TW("india", 366.6),
-  d_in: TW("deleted", 372.7),
-  four: TW("four", 373.1),
-  two: TW("then", 375.4),
-  china: TW("china", 376.6),
-  usa: TW("united", 384.7),
-  over190: TW("over", 391.8),
-  final: TW("final", 397.9),
-  comment: TW("comment", 399.8),
-  word: TW("word", 404),
-  next: TW("next", 406.7),
-  belgium2: TW("belgium", 414),
+  man: TL("man", 0),
+  richer: TL("elon", 2),
+  small: TL("small", 7),
+  almost: TL("almost", 9),
+  gone0: TL("gone", 10.5),
+  find: TL("find", 11),
+  host: TL("im", 14.5),
+  every: TL("every", 17.8),
+  pile: TL("pile", 18.9),
+  other: TL("other", 21),
+  bigger: TL("bigger", 26),
+  fair: TL("quick", 27.5),
+  fortune: TL("fortune", 28.8),
+  economy: TL("economy", 31),
+  wild: TL("wild", 38.5),
+  r1: TL("round", 40.2),
+  elon1: TL("869", 42.5),
+  gone1: TL("gone", 48),
+  take: TL("take", 50.5),
+  combined: TL("combined", 56.8),
+  nigeria: TL("nigeria", 59.5),
+  d_ne: TL("deleted", 67.5),
+  qatar: TL("qatar", 68.3),
+  d_qa: TL("deleted", 76),
+  nz: TL("new", 76.6),
+  d_nz: TL("deleted", 82),
+  greece: TL("greece", 82.8),
+  d_gr: TL("deleted", 87.5),
+  portugal: TL("portugal", 88.7),
+  d_pt: TL("deleted", 94.7),
+  denmark: TL("denmark", 95.5),
+  d_dk: TL("deleted", 103.4),
+  bangla: TL("bangladesh", 104),
+  d_bd: TL("deleted", 113),
+  vietnam: TL("vietnam", 113.8),
+  thailand: TL("thailand", 115.6),
+  austria: TL("austria", 118.2),
+  d_vn: TL("deleted", 120.3),
+  d_th: TL("deleted", 121.1),
+  d_at: TL("deleted", 121.9),
+  norway: TL("norway", 122.6),
+  d_no: TL("deleted", 127.9),
+  uae: TL("united", 128.7),
+  dubai: TL("dubai", 130.6),
+  d_ae: TL("deleted", 134),
+  singapore: TL("singapore", 137.1),
+  ireland: TL("ireland", 138.9),
+  d_sg: TL("gone", 140.7),
+  d_ie: TL("gone", 141.7),
+  close: TL("now", 142.3),
+  sweden: TL("sweden", 143.7),
+  israel: TL("israel", 145.5),
+  argentina: TL("argentina", 148),
+  d_three: TL("deleted", 151),
+  closest: TL("closest", 152.9),
+  belgium: TL("belgium", 154.7),
+  short96: TL("96", 157.9),
+  waffles: TL("waffles", 160.6),
+  over170: TL("over", 166),
+  d_r1: TL("deleted", 167.5),
+  left22: TL("22", 170.9),
+  taiwan: TL("taiwan", 174.1),
+  r2: TL("round", 182.2),
+  bezos: TL("jeff", 184.4),
+  together2: TL("together", 187),
+  d_tw: TL("deleted", 195),
+  poland: TL("poland", 196),
+  d_pl: TL("deleted", 200.4),
+  swiss: TL("switzerland", 201.1),
+  d_ch: TL("deleted", 207.2),
+  saudi: TL("saudi", 211.3),
+  left19: TL("19", 214.8),
+  warning: TL("quick", 216),
+  r3: TL("round", 224.1),
+  musk3: TL("musk", 227),
+  buffett: TL("buffett", 235.2),
+  top10: TL("2", 237.2),
+  elevator: TL("10", 238.9),
+  saudi3: TL("saudi", 243.9),
+  d_sa: TL("deleted", 247.8),
+  neth: TL("netherlands", 248.5),
+  d_nl: TL("deleted", 249.9),
+  indo: TL("indonesia", 250.6),
+  turkey: TL("turkey", 258.4),
+  spain: TL("spain", 260.5),
+  australia: TL("australia", 263),
+  mexico: TL("mexico", 265),
+  korea: TL("south", 267),
+  d_five: TL("gone", 269.1),
+  canada: TL("canada", 269.7),
+  d_ca: TL("deleted", 275),
+  brazil: TL("brazil", 275.7),
+  d_br: TL("deleted", 277.6),
+  italy: TL("italy", 278.6),
+  d_it: TL("deleted", 283.1),
+  shock: TL("shock", 286.7),
+  russia: TL("russia", 287.1),
+  left8: TL("8", 296),
+  r4: TL("round", 302.8),
+  club: TL("20", 305.1),
+  pile4: TL("3", 312.2),
+  russia4: TL("russia", 313.7),
+  d_ru: TL("deleted", 318),
+  france: TL("france", 318.8),
+  d_fr: TL("deleted", 323.8),
+  india4: TL("india", 325.5),
+  japan4: TL("japan", 334.3),
+  uk4: TL("united", 336.8),
+  left6: TL("6", 340.5),
+  r5: TL("round", 342.1),
+  every5: TL("every", 343.7),
+  pile5: TL("20", 349.7),
+  germany: TL("germany", 351.8),
+  d_de: TL("deleted", 355.6),
+  japan: TL("japan", 356.3),
+  d_jp: TL("deleted", 362.9),
+  uk: TL("united", 363.5),
+  d_uk: TL("deleted", 365.7),
+  india: TL("india", 366.6),
+  d_in: TL("deleted", 372.7),
+  four: TL("four", 373.1),
+  two: TL("then", 375.4),
+  china: TL("china", 376.6),
+  usa: TL("united", 384.7),
+  over190: TL("over", 391.8),
+  final: TL("final", 397.9),
+  cta: TW("comment", 14.2),
+  stay: TW("stay", 15.5),
+  fin: TW("final", 402.5),
+  pile6: TW("24", 410.8),
+  chinaF: TW("china", 412.8),
+  d_cn: TW("deleted", 414.6),
+  usaF: TW("united", 420.4),
+  survives: TW("survives", 427.5),
+  thing: TW("thing", 428.8),
+  people: TW("people", 434.8),
+  belgiumE: TW("belgium", 438.7),
+  which: TW("which", 440.4),
 };
 
 // ------------------------------------------------------------------ map data
@@ -257,7 +267,7 @@ const NAMED: Record<string, number> = {
   Switzerland: C.d_ch,
   "Saudi Arabia": C.d_sa,
   Netherlands: C.d_nl,
-  Indonesia: TW("loses", 257),
+  Indonesia: TL("loses", 257),
   Turkey: C.d_five,
   Spain: C.d_five,
   Mexico: C.d_five,
@@ -269,8 +279,8 @@ const ROUND_AT = [C.r1, C.r2, C.r3, C.r4, C.r5];
 const ROUND_DEL = [C.d_r1, C.left19 - 0.3, C.left8 - 0.3, C.left6 - 0.3, C.four];
 const delAt = (g: string): number | undefined => {
   const r = roundOf(g);
-  if (r >= 5) return undefined;
   const cast = CAST_MAP[g];
+  if (r >= 5) return cast && OUT[cast] !== undefined ? OUT[cast] : undefined;
   if (cast && OUT[cast] !== undefined) return OUT[cast];
   return NAMED[g] ?? ROUND_DEL[r];
 };
@@ -286,6 +296,7 @@ const fillOf = (c: WCountry, t: number) => {
     if (roundOf(g) === 0 && t >= C.almost - 0.2) return t < C.gone0 ? mix(col, RED, 0.55 + 0.45 * Math.sin((t - C.almost) * 12)) : DEAD;
     return col;
   }
+  if (t >= C.people - 0.6) return g === "United States of America" ? mix(col, GOLD, 0.7) : mix(DEAD, col, clamp((t - C.people + 0.6) / 1.2));
   if (t >= C.over190 && FINAL2.includes(g)) return mix(col, GOLD, clamp((t - C.over190) / 0.5) * 0.7);
   const d = delAt(g);
   if (d !== undefined && t >= d) return t < d + 0.18 ? "#ffffff" : DEAD;
@@ -303,6 +314,7 @@ const LEFT: [number, number][] = [
   [C.left8 - 0.3, 8],
   [C.left6 - 0.3, 6],
   [C.four, 2],
+  [mEnd("b_chn") - 0.25, 1],
 ];
 
 // ------------------------------------------------------------------ cast (stage)
@@ -330,6 +342,7 @@ const OUT: Record<string, number> = {
   JAPAN: mEnd("b_jap") - 0.25,
   UK: C.d_uk,
   INDIA: mEnd("b_india2") - 0.25,
+  CHINA: mEnd("b_chn") - 0.25,
 };
 const aliveAt = (t: number) => ORDER.filter((k) => !(OUT[k] !== undefined && t >= OUT[k] + ZAP));
 const MOODS: [string, number, number, Mood][] = [
@@ -345,7 +358,9 @@ const MOODS: [string, number, number, Mood][] = [
   ["INDIA", C.india, mEnd("b_india2"), "crying"],
   ["CHINA", C.china, C.usa, "smug"],
   ["USA", C.usa, TOT, "cool"],
-  ["CHINA", C.usa, C.comment, "shocked"],
+  ["CHINA", C.usa, C.chinaF, "shocked"],
+  ["CHINA", C.chinaF, TOT, "crying"],
+  ["USA", C.survives, TOT, "happy"],
 ];
 const moodOf = (k: string, t: number): Mood => {
   let m = BASEM[k];
@@ -440,10 +455,12 @@ const SHOTS: [number, Target][] = [
   [C.china - 0.2, "CHINA"],
   [C.usa - 0.2, "USA"],
   [C.over190 - 0.3, "map:final"],
-  [C.final - 0.5, "host"],
-  [C.comment - 0.3, "stage"],
-  [C.next + 0.4, "host"],
-  [C.belgium2 - 0.6, "map:belgium"],
+  [C.fin - 0.5, "wide"],
+  [C.chinaF - 0.2, "CHINA"],
+  [C.usaF - 0.2, "USA"],
+  [C.thing - 0.2, "map:world"],
+  [C.belgiumE - 0.3, "map:belgium"],
+  [C.which - 0.3, "stage"],
 ];
 type Cam = { cx: number; cy: number; z: number };
 const isMap = (tg: Target) => tg.startsWith("map:");
@@ -582,8 +599,8 @@ const Stage: React.FC<{ t: number }> = ({ t }) => (
     <rect x={-800} y={985} width={3520} height={14} fill={GOLD} />
   </g>
 );
-const pileAt = (t: number) => (t >= C.r5 ? 4 : t >= C.r4 ? 3 : t >= C.r3 ? 2 : t >= C.r2 ? 1 : 0);
-const PILE_LABEL = ["$869 BILLION", "$1.23 TRILLION", "$2.8 TRILLION", "$3.8 TRILLION", "$20.1 TRILLION"];
+const pileAt = (t: number) => (t >= C.fin ? 5 : t >= C.r5 ? 4 : t >= C.r4 ? 3 : t >= C.r3 ? 2 : t >= C.r2 ? 1 : 0);
+const PILE_LABEL = ["$869 BILLION", "$1.23 TRILLION", "$2.8 TRILLION", "$3.8 TRILLION", "$20.1 TRILLION", "$24.1 TRILLION"];
 const Bill: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 0 }) => (
   <g transform={`translate(${x} ${y}) rotate(${r})`}>
     <rect x={-46} y={-22} width={92} height={44} rx={5} fill="#7cc56b" stroke={INK} strokeWidth={4} />
@@ -595,8 +612,8 @@ const Bill: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 0 }) =
 );
 const MoneyWall: React.FC<{ t: number }> = ({ t }) => {
   const lvl = pileAt(t);
-  const rows = [3, 5, 7, 9, 12][lvl];
-  const grow = ease((t - [C.r1, C.r2, C.r3, C.r4, C.r5][lvl]) / 0.8);
+  const rows = [3, 5, 7, 9, 12, 13][lvl];
+  const grow = ease((t - [C.r1, C.r2, C.r3, C.r4, C.r5, C.fin][lvl]) / 0.8);
   return (
     <g transform="translate(1210 640)" opacity={0.6}>
       {Array.from({ length: rows }, (_, r) =>
@@ -700,7 +717,7 @@ const TAG_AT: [string, number][] = [
 const GdpTags: React.FC<{ t: number }> = ({ t }) => (
   <g>
     {TAG_AT.map(([k, at]) => {
-      if (t < at || !aliveAt(t).includes(k) || t >= C.comment - 0.3) return null;
+      if (t < at || !aliveAt(t).includes(k) || t >= C.thing) return null;
       if (k !== "USA" && k !== "CHINA" && t > at + 9) return null;
       const p = slotAt(k, t);
       const a = ease((t - at) / 0.3);
@@ -725,7 +742,7 @@ const RULES: Rule[] = [
   [C.r3 - 0.4, "ROUND 3", "TOP 10 RICHEST: $2.8 TRILLION", 10],
   [C.r4 - 0.4, "ROUND 4", "THE $100B CLUB: $3.8 TRILLION", 20],
   [C.r5 - 0.4, "ROUND 5", "EVERY BILLIONAIRE: $20.1 TRILLION", 40],
-  [C.final - 0.4, "FINAL", "YOU DECIDE", 0],
+  [C.fin - 0.4, "FINAL ROUND", "NEXT YEAR'S PILE: $24.1 TRILLION", 40],
 ];
 export const Bag: React.FC<{ s?: number; label?: string; mood?: Mood }> = ({ s = 1, label, mood }) => (
   <g transform={`scale(${s})`}>
@@ -752,7 +769,7 @@ export const Bag: React.FC<{ s?: number; label?: string; mood?: Mood }> = ({ s =
 );
 const RuleCard: React.FC<{ t: number }> = ({ t }) => {
   const i = [...RULES].reverse().findIndex((r) => t >= r[0]);
-  if (i < 0 || t >= C.belgium2 - 0.6) return null;
+  if (i < 0 || t >= C.thing) return null;
   const [t0, head, line, bags] = RULES[RULES.length - 1 - i];
   const u = inOut((t - t0 - 2.4) / 0.5);
   const slam = ease((t - t0) / 0.22);
@@ -761,7 +778,7 @@ const RuleCard: React.FC<{ t: number }> = ({ t }) => {
   const x = 960 + (dock.x - 960) * u;
   const y = 470 + (dock.y - 470) * u;
   const k = (1 + (dock.k - 1) * u) * (1.25 - 0.25 * slam);
-  const fin = head === "FINAL";
+  const fin = head.startsWith("FINAL");
   return (
     <g>
       {u < 1 ? <rect x={0} y={0} width={1920} height={1080} fill={INK} opacity={0.45 * (1 - u) * slam} /> : null}
@@ -784,7 +801,7 @@ const RuleCard: React.FC<{ t: number }> = ({ t }) => {
             ))}
             {bags > 10 ? (
               <text x={0} y={-90} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={44} fill="#fff" stroke={INK} strokeWidth={8} paintOrder="stroke">
-                {bags === 20 ? "x 20 PEOPLE" : "x 3,428 PEOPLE"}
+                {bags === 20 ? "x 20 PEOPLE" : t >= C.fin - 0.5 ? "3,428 PEOPLE + 1 YEAR" : "x 3,428 PEOPLE"}
               </text>
             ) : null}
           </g>
@@ -795,7 +812,7 @@ const RuleCard: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const LeftPill: React.FC<{ t: number }> = ({ t }) => {
-  if (t < C.d_r1 || t >= C.over190) return null;
+  if (t < C.d_r1 || (t >= C.over190 && t < C.fin) || t >= C.thing) return null;
   let v = 22;
   let at = 0;
   for (const [a, x] of LEFT) if (t >= a) [v, at] = [x, a];
@@ -857,29 +874,33 @@ const INFO: Info[] = [
   { a: C.fortune - 0.2, b: C.economy - 0.2, big: "FORTUNE", small: "WHAT SOMEONE OWNS", tone: "green" },
   { a: C.economy - 0.2, b: C.wild - 0.6, big: "ECONOMY (GDP)", small: "WHAT A COUNTRY MAKES IN ONE YEAR" },
   { a: C.combined - 0.3, b: C.nigeria - 0.3, big: "$841B < $869B", small: "THE 74 SMALLEST ECONOMIES, COMBINED", tone: "red" },
-  { a: TW("830", 63.5) - 0.2, b: C.d_ne + 0.6, big: "$830B < $869B", small: "NIGERIA + EGYPT", tone: "red" },
-  { a: TW("203", 73) - 0.2, b: C.d_qa, big: "$203B", small: "QATAR'S WHOLE ECONOMY. ELON x 4." },
-  { a: TW("273", 77) - 0.2, b: C.d_nz, big: "$273B", small: "NEW ZEALAND" },
-  { a: TW("305", 83.5) - 0.2, b: C.d_gr, big: "$305B", small: "GREECE" },
-  { a: TW("375", 89.4) - 0.2, b: C.d_pt, big: "$375B", small: "PORTUGAL" },
-  { a: TW("499", 96.4) - 0.2, b: C.d_dk, big: "$499B", small: "DENMARK" },
-  { a: TW("506", 107.7) - 0.2, b: C.d_bd, big: "$506B", small: "BANGLADESH: 170 MILLION PEOPLE" },
-  { a: TW("652", 125.3) - 0.2, b: C.d_no, big: "$652B", small: "NORWAY. ALL THAT OIL." },
-  { a: TW("661", 133.2) - 0.2, b: C.d_ae, big: "$661B", small: "UNITED ARAB EMIRATES" },
-  { a: TW("773", 155.6) - 0.2, b: C.short96 - 0.1, big: "$773B vs $869B", small: "BELGIUM vs ONE MAN", tone: "red" },
+  { a: TL("830", 63.5) - 0.2, b: C.d_ne + 0.6, big: "$830B < $869B", small: "NIGERIA + EGYPT", tone: "red" },
+  { a: TL("203", 73) - 0.2, b: C.d_qa, big: "$203B", small: "QATAR'S WHOLE ECONOMY. ELON x 4." },
+  { a: TL("273", 77) - 0.2, b: C.d_nz, big: "$273B", small: "NEW ZEALAND" },
+  { a: TL("305", 83.5) - 0.2, b: C.d_gr, big: "$305B", small: "GREECE" },
+  { a: TL("375", 89.4) - 0.2, b: C.d_pt, big: "$375B", small: "PORTUGAL" },
+  { a: TL("499", 96.4) - 0.2, b: C.d_dk, big: "$499B", small: "DENMARK" },
+  { a: TL("506", 107.7) - 0.2, b: C.d_bd, big: "$506B", small: "BANGLADESH: 170 MILLION PEOPLE" },
+  { a: TL("652", 125.3) - 0.2, b: C.d_no, big: "$652B", small: "NORWAY. ALL THAT OIL." },
+  { a: TL("661", 133.2) - 0.2, b: C.d_ae, big: "$661B", small: "UNITED ARAB EMIRATES" },
+  { a: TL("773", 155.6) - 0.2, b: C.short96 - 0.1, big: "$773B vs $869B", small: "BELGIUM vs ONE MAN", tone: "red" },
   { a: C.short96 - 0.1, b: C.over170 - 0.4, big: "$96B SHORT", small: "THE CLOSEST CALL OF ROUND 1", tone: "red" },
-  { a: TW("1", 174.9) - 0.2, b: C.r2 - 0.5, big: "$1.02T vs $869B", small: "TAIWAN SURVIVES BY $150B", tone: "gold" },
+  { a: TL("1", 174.9) - 0.2, b: C.r2 - 0.5, big: "$1.02T vs $869B", small: "TAIWAN SURVIVES BY $150B", tone: "gold" },
   { a: C.together2 - 0.1, b: C.d_tw - 1, big: "$869B + $361B = $1.23T", small: "ELON + BEZOS" },
-  { a: TW("1", 196.5) - 0.2, b: C.d_pl, big: "$1.13T", small: "POLAND" },
-  { a: TW("1", 205.6) - 0.2, b: C.d_ch, big: "$1.14T", small: "SWITZERLAND, HOME OF THE BANKS" },
-  { a: TW("1", 212.8) - 0.2, b: C.left19 - 0.3, big: "$1.34T", small: "SAUDI ARABIA SURVIVES. FOR NOW.", tone: "gold" },
+  { a: TL("1", 196.5) - 0.2, b: C.d_pl, big: "$1.13T", small: "POLAND" },
+  { a: TL("1", 205.6) - 0.2, b: C.d_ch, big: "$1.14T", small: "SWITZERLAND, HOME OF THE BANKS" },
+  { a: TL("1", 212.8) - 0.2, b: C.left19 - 0.3, big: "$1.34T", small: "SAUDI ARABIA SURVIVES. FOR NOW.", tone: "gold" },
   { a: C.warning, b: C.r3 - 0.6, big: "THE WINNER?", small: "YOU DECIDE IT AT THE END", tone: "gold" },
-  { a: TW("1", 253.6) - 0.2, b: NAMED.Indonesia, big: "280 MILLION vs 10", small: "INDONESIA: $1.48T", tone: "red" },
-  { a: TW("about", 281) - 0.1, b: C.d_it, big: "$100B SHORT", small: "ITALY: $2.70T vs $2.8T", tone: "red" },
-  { a: TW("60", 292.8) - 0.3, b: C.left8 - 0.4, big: "$2.86T vs $2.8T", small: "RUSSIA SURVIVES BY $60B", tone: "gold" },
-  { a: TW("260", 332.6) - 0.3, b: C.japan4 - 0.2, big: "$4.06T vs $3.8T", small: "INDIA SURVIVES BY $260B", tone: "gold" },
-  { a: TW("1", 382.4) - 0.2, b: C.usa - 0.2, big: "$21.55T vs $20.1T", small: "CHINA BEATS EVERY BILLIONAIRE COMBINED", tone: "gold" },
-  { a: TW("12", 390.4) - 0.2, b: C.over190 - 0.3, big: "$32.64T vs $20.1T", small: "USA: MORE THAN $12T AHEAD", tone: "gold" },
+  { a: TL("1", 253.6) - 0.2, b: NAMED.Indonesia, big: "280 MILLION vs 10", small: "INDONESIA: $1.48T", tone: "red" },
+  { a: TL("about", 281) - 0.1, b: C.d_it, big: "$100B SHORT", small: "ITALY: $2.70T vs $2.8T", tone: "red" },
+  { a: TL("60", 292.8) - 0.3, b: C.left8 - 0.4, big: "$2.86T vs $2.8T", small: "RUSSIA SURVIVES BY $60B", tone: "gold" },
+  { a: TL("260", 332.6) - 0.3, b: C.japan4 - 0.2, big: "$4.06T vs $3.8T", small: "INDIA SURVIVES BY $260B", tone: "gold" },
+  { a: TL("1", 382.4) - 0.2, b: C.usa - 0.2, big: "$21.55T vs $20.1T", small: "CHINA BEATS EVERY BILLIONAIRE COMBINED", tone: "gold" },
+  { a: TL("12", 390.4) - 0.2, b: C.over190 - 0.3, big: "$32.64T vs $20.1T", small: "USA: MORE THAN $12T AHEAD", tone: "gold" },
+  { a: TW("4", 404) - 0.2, b: C.pile6 - 0.2, big: "$16.1T -> $20.1T", small: "BILLIONAIRES' GROWTH IN ONE YEAR (FORBES)", tone: "green" },
+  { a: C.pile6 - 0.2, b: C.chinaF - 0.2, big: "$24.1T", small: "NEXT YEAR'S PILE, IF THEY GROW THE SAME", tone: "red" },
+  { a: C.chinaF + 0.6, b: M.b_chn[0], big: "$21.55T < $24.1T", small: "CHINA", tone: "red" },
+  { a: C.usaF + 0.6, b: M.b_usaw[0], big: "$32.64T > $24.1T", small: "THE UNITED STATES SURVIVES", tone: "gold" },
 ];
 const InfoCards: React.FC<{ t: number }> = ({ t }) => {
   const c = INFO.find((x) => t >= x.a && t < x.b);
@@ -916,7 +937,7 @@ const TEN: [string, string][] = [
   ["BALLMER", "ballmer"],
   ["BUFFETT", "buffett"],
 ];
-const TEN_AT = TEN.map(([, w]) => TW(w, 226.9));
+const TEN_AT = TEN.map(([, w]) => TL(w, 226.9));
 const TopTen: React.FC<{ t: number }> = ({ t }) => {
   if (t < C.musk3 - 0.3 || t > C.saudi3 - 0.3) return null;
   const o = ease((t - C.musk3 + 0.3) / 0.3) * clamp((C.saudi3 - 0.3 - t) / 0.3);
@@ -953,54 +974,66 @@ const TopTen: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-// final vote: USA vs CHINA, comment to decide
-const Vote: React.FC<{ t: number }> = ({ t }) => {
-  if (t < C.comment - 0.3 || t > C.next + 0.4) return null;
-  const o = ease((t - C.comment + 0.3) / 0.35) * clamp((C.next + 0.4 - t) / 0.3);
-  const typed = "USA";
-  const show = Math.floor(clamp((t - C.comment - 0.8) / 0.6) * typed.length);
-  const which = Math.floor((t - C.comment) / 1.4) % 2 === 0 ? "USA" : "CHINA";
-  const txt = which.slice(0, which === "USA" ? show : which.length);
+// payoff: the emotional line, then the comment question (the blueprint's final 60 seconds)
+const Quote: React.FC<{ t: number }> = ({ t }) => {
+  if (t < C.thing - 0.2 || t > C.which - 0.3) return null;
+  const o = ease((t - C.thing + 0.2) / 0.4) * clamp((C.which - 0.3 - t) / 0.3);
+  const l2 = ease((t - TW("buy", 433) + 0.1) / 0.35);
+  const l3 = ease((t - C.people + 0.2) / 0.35);
   return (
     <g opacity={o}>
-      <rect x={0} y={0} width={1920} height={1080} fill={INK} opacity={0.55} />
-      <text x={960} y={150} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={86} fill="#fff" stroke={INK} strokeWidth={10} paintOrder="stroke">
-        COMMENT ONE WORD
+      <rect x={0} y={0} width={1920} height={1080} fill={INK} opacity={0.35} />
+      <g transform="translate(960 300)">
+        <text textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={74} fill="#fff" stroke={INK} strokeWidth={12} paintOrder="stroke">
+          ONE MAN CAN OUT-RICH 170 COUNTRIES.
+        </text>
+        <text y={120} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={74} fill="#fff" stroke={INK} strokeWidth={12} paintOrder="stroke" opacity={l2}>
+          HE STILL CAN'T BUY
+        </text>
+        <text y={290} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={150} fill={GOLD} stroke={INK} strokeWidth={18} paintOrder="stroke" opacity={l3} transform={`translate(0 0) scale(${0.85 + 0.15 * l3})`}>
+          ITS PEOPLE.
+        </text>
+      </g>
+    </g>
+  );
+};
+const ASK: string[] = ["Belgium", "India", "USA", "Brazil", "Canada", "Philippines"];
+const Ask: React.FC<{ t: number }> = ({ t }) => {
+  if (t < C.which - 0.3) return null;
+  const o = ease((t - C.which + 0.3) / 0.35);
+  const k = Math.max(0, Math.floor((t - C.which) / 0.9)) % ASK.length;
+  const word = ASK[k];
+  const typed = word.slice(0, Math.ceil(clamp(((t - C.which) % 0.9) / 0.4) * word.length));
+  return (
+    <g opacity={o}>
+      <rect x={0} y={0} width={1920} height={1080} fill={INK} opacity={0.45} />
+      <text x={960} y={190} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={92} fill="#fff" stroke={INK} strokeWidth={12} paintOrder="stroke">
+        WHICH COUNTRY WERE YOU
       </text>
-      {(["USA", "CHINA"] as const).map((k, i) => (
-        <g key={k} transform={`translate(${i === 0 ? 560 : 1360} 480) scale(${1 + 0.05 * Math.sin(t * 5 + i * 3)})`}>
-          <clipPath id={`e3v${k}`}>
-            <circle r={170} />
-          </clipPath>
-          <g clipPath={`url(#e3v${k})`} transform="scale(1.7)">
-            {FLAGS[k]}
-          </g>
-          <circle r={170} fill="none" stroke={INK} strokeWidth={10} />
-          <text y={250} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={72} fill={GOLD} stroke={INK} strokeWidth={10} paintOrder="stroke">
-            {k}
-          </text>
-        </g>
-      ))}
-      <text x={960} y={500} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={110} fill="#fff" stroke={INK} strokeWidth={12} paintOrder="stroke">
-        OR
+      <text x={960} y={300} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={92} fill={GOLD} stroke={INK} strokeWidth={12} paintOrder="stroke">
+        ROOTING FOR?
       </text>
-      <g transform="translate(960 900)">
+      <g transform="translate(960 520)">
         <rect x={-430} y={-80} width={860} height={160} rx={30} fill="#fff" stroke={INK} strokeWidth={7} />
         <circle cx={-340} cy={0} r={46} fill="#8fd0ff" stroke={INK} strokeWidth={6} />
         <text x={-270} y={-14} fontFamily="Poppins" fontWeight={800} fontSize={34} fill={GREY}>
           @you · just now
         </text>
         <text x={-270} y={46} fontFamily="Poppins" fontWeight={800} fontSize={56} fill={INK}>
-          {txt}
+          {typed}
           {Math.floor(t * 4) % 2 ? "|" : ""}
         </text>
       </g>
+      <text x={960} y={720} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={60} fill="#fff" stroke={INK} strokeWidth={10} paintOrder="stroke">
+        DID YOURS MAKE IT PAST ELON?
+      </text>
     </g>
   );
 };
 
 // speech bubbles: stage characters, map countries, the host, and the money bags (top-left card)
 type Bubble = { who: string; at: number; to: number; text: string; pin?: string; label?: string };
+const bf = (who: string, k: string, text: string, f0: number, f1: number): Bubble => ({ who, at: M[k][0] + M[k][1] * f0, to: M[k][0] + M[k][1] * f1 + 0.1, text });
 const b = (who: string, k: string, text: string, half?: 1 | 2, label?: string, pin?: string): Bubble => {
   const [t0, d] = M[k];
   const at = half === 2 ? t0 + d * 0.5 : t0;
@@ -1008,6 +1041,9 @@ const b = (who: string, k: string, text: string, half?: 1 | 2, label?: string, p
   return { who, at, to, text, label, pin };
 };
 const BUBBLES: Bubble[] = [
+  bf("USA", "b_cast", "EASY. I'M HUGE.", 0, 0.34),
+  bf("CANADA", "b_cast", "SORRY IN ADVANCE.", 0.33, 0.67),
+  bf("JAPAN", "b_cast", "I ARRIVED EXACTLY ON TIME.", 0.66, 1.15),
   b("BAG", "b_elon", "IS THAT ALL OF IT? LET ME CHECK MY OTHER POCKET.", undefined, "ELON"),
   b("MAP", "b_tuv", "WE POOLED OUR MONEY!", 1, "TUVALU", "Fiji"),
   b("BAG", "b_tuv", "CUTE.", 2, "ELON"),
@@ -1036,8 +1072,10 @@ const BUBBLES: Bubble[] = [
   b("JAPAN", "b_jap", "NOT THE VENDING MACHINES!"),
   b("INDIA", "b_india2", "I WAS SO CLOSE."),
   b("USA", "b_usa", "IS THAT ALL YOU GOT?"),
-  b("HOST", "b_word", "ONE WORD. THAT'S IT."),
-  b("MAP", "b_bel2", "NINETY-SIX BILLION. NINETY-SIX.", undefined, "BELGIUM", "Belgium"),
+  b("CHINA", "b_chn", "NEXT YEAR?! THAT'S NOT FAIR!"),
+  b("USA", "b_usaw", "U! S! A!", 1),
+  b("HOST", "b_usaw", "THE LAST COUNTRY STANDING.", 2),
+  b("MAP", "b_bel2", "THANK YOU... I THINK.", undefined, "BELGIUM", "Belgium"),
 ];
 const wrap = (s: string, max = 18) => {
   const out: string[] = [];
@@ -1153,10 +1191,12 @@ const Hook: React.FC<{ t: number }> = ({ t }) => {
   const steps: [number, string, boolean][] = [
     [0, "1 MAN vs EVERY COUNTRY", false],
     [C.richer - 0.1, "RICHER THAN YOUR COUNTRY?", false],
-    [TW("deleted", 5) - 0.1, "= DELETED", true],
+    [TL("deleted", 5) - 0.1, "= DELETED", true],
     [C.small - 0.2, "NOT A SMALL RULE", false],
     [C.almost - 0.2, "ROUND 1: ALMOST EVERYONE", true],
     [C.find - 0.1, "FIND YOUR COUNTRY", false],
+    [C.cta - 0.1, "COMMENT YOUR COUNTRY", true],
+    [C.stay - 0.1, "STAY TILL THE END", false],
   ];
   const [at, txt, red] = [...steps].reverse().find((s) => t >= s[0])!;
   const k = 0.8 + 0.2 * ease((t - at) / 0.2);
@@ -1215,7 +1255,7 @@ const SFX: [number, Sfx][] = (() => {
   const ev: [number, Sfx][] = [];
   ev.push([0, "thud"], [0.1, "boom"]);
   for (let i = 0; i < 8; i++) ev.push([0.3 + i * 0.22, "tick"]);
-  ev.push([TW("deleted", 5), "zap"], [C.almost - 1.2, "riser"], [C.gone0, "boom"]);
+  ev.push([TL("deleted", 5), "zap"], [C.almost - 1.2, "riser"], [C.gone0, "boom"]);
   RULES.forEach(([a]) => ev.push([a - 0.05, "swoosh"], [a + 0.15, "thud"]));
   ROUND_DEL.forEach((a) => ev.push([a, "zap"], [a + 0.05, "boom"]));
   Object.values(NAMED).forEach((a) => ev.push([a, "zap"]));
@@ -1225,7 +1265,7 @@ const SFX: [number, Sfx][] = (() => {
   CHIPS.forEach(([, , , cs]) => cs.forEach((c) => ev.push([c.at, "tap"])));
   TEN_AT.forEach((a) => ev.push([a, "tap"]));
   TAG_AT.forEach(([, a]) => ev.push([a, "tick"]));
-  ev.push([C.closest - 1.2, "riser"], [C.russia - 1.2, "riser"], [C.two - 1.2, "riser"], [C.two + 0.4, "ding"], [C.usa + 1.5, "ding"], [C.over190, "ding"], [C.comment, "ding"]);
+  ev.push([C.closest - 1.2, "riser"], [C.russia - 1.2, "riser"], [C.two - 1.2, "riser"], [C.two + 0.4, "ding"], [C.usa + 1.5, "ding"], [C.over190, "ding"], [C.fin - 1.3, "riser"], [C.survives, "ding"], [C.survives + 0.25, "ding"], [C.survives + 0.05, "boom"], [C.people, "ding"], [C.which - 0.3, "swoosh"]);
   SHOTS.slice(1).forEach(([a]) => ev.push([a, "whoosh"]));
   return ev.sort((x, y) => x[0] - y[0]);
 })();
@@ -1267,10 +1307,10 @@ export const GeoEp3: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
           <Host x={HOST.x} y={HOST.y + Math.sin(t * 1.8) * 3} s={HOST.s} talk={talk} label={false} />
           <Particles t={t} />
           <GdpTags t={t} />
-          {t >= C.usa + 1.5 && t < C.over190
+          {t >= C.survives
             ? (() => {
                 const p = slotAt("USA", t);
-                const u = ease((t - C.usa - 1.5) / 0.4);
+                const u = ease((t - C.survives) / 0.4);
                 return (
                   <g transform={`translate(${p.x} ${p.y - 150 * p.s - 80 * (1 - u)}) scale(${p.s * 0.9})`} opacity={u}>
                     {Crown}
@@ -1291,12 +1331,15 @@ export const GeoEp3: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
         <InfoCards t={t} />
         <TopTen t={t} />
         <Pill t={t} a={C.two - 0.1} b={C.china - 0.2} text="AND THEN THERE WERE TWO" />
-        <Pill t={t} a={C.over190} b={C.final - 0.5} text="190+ STARTED. 2 LEFT." />
-        <Vote t={t} />
+        <Pill t={t} a={C.over190} b={C.fin - 0.5} text="190+ STARTED. 2 LEFT." />
+        <Pill t={t} a={C.survives} b={C.thing - 0.3} text="ONLY 1 SURVIVES" />
+        <Quote t={t} />
+        <Ask t={t} />
         <BagSpeaker t={t} />
         <Bubbles t={t} cam={cam} mcam={mcam} mapOp={mapOp} />
         <Stamps t={t} cam={cam} />
         <Confetti t={t} at={C.two} />
+        <Confetti t={t} at={C.survives} />
         <RuleCard t={t} />
       </svg>
       {audio ? <Audio src={staticFile("geo/geo-ep3-vo.wav")} volume={1} /> : null}
