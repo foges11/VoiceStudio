@@ -2,6 +2,7 @@ node_modules/
 build/
 out/*.mp4
 out/*.m4a
+out/*.png
 out/sub*/
 graphify-out/
 out/look*/
