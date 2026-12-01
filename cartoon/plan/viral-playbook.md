@@ -133,6 +133,38 @@ War 145K, 6 Continents Go to War 124K, Line Touches 75K). Ground Truth has 1.2K 
   thumbnail map + emotional face / 7-9 min / pinned comment "What country were you rooting for?".
 - vidIQ cadence suggestion: daily Short (top of funnel) + long-form 3x a week (Mon/Wed/Fri), each a complete game.
 
+## vidIQ full growth brief (Dec 1 2026) — additions to the formula above
+Channel then: 813 subs, Shorts avg 29.6K (Day 1 70K views, 3,393 comments), long-forms avg 250 (best 824, 6 comments).
+Competitors' long-form avg: Signal 36K, SoupapiYet 33K, EvoMaps 31K, Ground Truth 37K. In this niche long-form is the money
+format; our Shorts are the discovery engine. Our long-form problem is FORMAT, not length (6-10 min is right; don't chase length).
+- Titles: must contain "YOUR"; the rule must feel SURVIVABLE (a rule that obviously kills ~190 countries tells viewers
+  they're already dead, so they don't click). Story titles (Template B) beat rule titles for 3 of 4 channels.
+  vidIQ suggests a "| Countryballs" / "(Map Animation)" suffix — CREATOR RULE OVERRIDES: no "| Countryballs" in titles
+  (creator rejected it), no emojis.
+- Thumbnail template to lock: 2-4 huge words top-left/centre, thick black outline, NO box/badge; ONE giant countryball
+  with extreme emotion (crying, sweating, X-eyes, sparkle-eyes), ~45% of frame height; bright cyan sky + cartoon world map
+  half greyed out (or a fully painted scene); optional rule equation "[RULE] = DELETED" white then red; optional small
+  X-eyed countryball bottom-left. No logo, no channel name, no episode number. Use countryballs, not the globe host.
+  Build from the CUBA > INDIA?! style (two countryballs, DELETED stamp, number counters).
+- Locked cast of 8 (reuse forever, USA + India in most thumbnails: biggest comment sections):
+  USA loud/overconfident, speaks first · India 1.4 billion, will fight anyone · Brazil cocky, "five World Cups" ·
+  Japan precise, exactly on time · China complains it was deleted unfairly · Mexico friendly, brings food ·
+  Philippines nervous, underestimated, secretly tough · Russia "I've survived worse".
+- Comment engine in every long-form: opening "Comment your country..."; midpoint "[favorite] just got deleted. Comment if
+  you're mad."; ending "What country were you rooting for?"; pinned comment live on upload.
+- Series discipline: no numbered long-form storylines. Repeat one proven template/premise 3-4 times with the same cast,
+  then switch premise the moment entry 3-4 drops below entry 1 (SoupapiYet left flags for stories and hit 239K/168K).
+  A playlist is still worth it for autoplay.
+- Cadence (competitors): 1-2 long-forms a day at a fixed hour; suggested slot 3:00 PM Toronto (20:00 UTC) + the daily Short.
+  Judge a format at video #15, not #3; compare each upload to our own previous ones.
+- Every upload: end screen to a previous deletion episode, info card at ~3:00, description lists the rules,
+  hashtags #countryballs #geography #map.
+- Channel: stop off-topic money/psychology videos (hide them). Banner: bright cyan, 4 big countryballs (USA, India,
+  Brazil, Japan) in the mobile safe zone, tagline at double size "YOU DECIDE WHO GETS DELETED".
+- Pre-upload checklist: template title with YOUR + survivable rule / hook: shock, question, "stay till the end", comment
+  CTA in 15 s / 4-5 cast with their locked lines / 6-8 rounds every 30-45 s / favorite dies ~round 5 / emotional line +
+  comment question in the last 60 s / locked thumbnail template / pinned comment / 6-10 min / rules in description + hashtags.
+
 ## Never copy a topic (proven 2026-11-30)
 "Who STOLE the Statue of Liberty? 194 Suspects" got 1M views; at least 7 copies of the same topic got 5-400 views.
 Texas / US-state-bigger is already done by 8+ channels. Use the same TYPE of video (familiar title pattern, so YouTube
