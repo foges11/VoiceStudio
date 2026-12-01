@@ -23,6 +23,7 @@ import { GeoShort5, GS5_FPS, GS5_FRAMES } from "./geo/GeoShort5";
 import { GeoShort6, GS6_FPS, GS6_FRAMES } from "./geo/GeoShort6";
 import { GeoShort7, GS7_FPS, GS7_FRAMES } from "./geo/GeoShort7";
 import { SatLook, SAT_FPS, SAT_FRAMES } from "./geo/SatLook";
+import { GeoShort8, GS8_FPS, GS8_FRAMES } from "./geo/GeoShort8";
 import { GeoEp3, GEO3_FPS, GEO3_FRAMES } from "./geo/GeoEp3";
 import { GeoThumb3 } from "./geo/GeoThumb3";
 import { GeoThumb2 } from "./geo/GeoThumb2";
@@ -100,6 +101,7 @@ export const Root: React.FC = () => (
     <Composition id="GeoShort6" component={GeoShort6} durationInFrames={GS6_FRAMES} fps={GS6_FPS} width={1080} height={1920} defaultProps={{ audio: true }} />
     <Composition id="GeoShort7" component={GeoShort7} durationInFrames={GS7_FRAMES} fps={GS7_FPS} width={1080} height={1920} defaultProps={{ audio: true }} />
     <Composition id="SatLook" component={SatLook} durationInFrames={SAT_FRAMES} fps={SAT_FPS} width={1080} height={1920} />
+    <Composition id="GeoShort8" component={GeoShort8} durationInFrames={GS8_FRAMES} fps={GS8_FPS} width={1080} height={1920} defaultProps={{ audio: true }} />
     <Composition id="GeoEp3" component={GeoEp3} durationInFrames={GEO3_FRAMES} fps={GEO3_FPS} width={1920} height={1080} defaultProps={{ audio: true }} />
     <Composition id="GeoThumb3" component={GeoThumb3} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ variant: "a" as const }} />
     <Composition id="GeoThumb" component={GeoThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
