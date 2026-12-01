@@ -103,6 +103,11 @@ Median = median views of their last 15 uploads. Most launched Oct-Nov 2026: the 
 Winning rules right now: a line/zone/circle/ball touches your country; flag has X; a state/province/city beats your country.
 Nobody runs a working daily comment-vote series (only dead 2-year-old attempts): that's our lane.
 
+## Channel voice (creator pick, Dec 1 2026)
+Kokoro am_michael ("super smooth"; the faster, more energetic voices felt rushed), speed 1.12, Apache-2.0 licensed.
+Generator: plan/tools/voice.py. Never clone the CapCut voice (it's licensed to CapCut and modeled on a real person).
+Known fixes: write "Elon" as "Eelon". Every generated voice is transcribed and fixed before use.
+
 ## Posting (what works)
 - Instagram: Windsor create_video_post with a public raw URL from the foges11/Videos- repo.
 - YouTube: vidIQ (channel connected 2026-11-30): vidiq_video_upload (URL) -> social_post_draft_create -> creator approves -> social_post_publish. Free plan: 3 uploads/day. Windsor YouTube uploads are always rate-limited; don't use them.
