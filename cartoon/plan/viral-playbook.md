@@ -185,6 +185,22 @@ format; our Shorts are the discovery engine. Our long-form problem is FORMAT, no
   CTA in 15 s / 4-5 cast with their locked lines / 6-8 rounds every 30-45 s / favorite dies ~round 5 / emotional line +
   comment question in the last 60 s / locked thumbnail template / pinned comment / 6-10 min / rules in description + hashtags.
 
+## Why long-forms don't get pushed (vidIQ traffic analysis, Dec 1 2026)
+90-day traffic: Shorts feed 68,358 / channel page 5,679 / search 2,677 / subscriber feed 75 / suggested 66 / browse 0.
+Long-form views in this niche come from Browse + Suggested, and YouTube withholds both when the first 40 s leak.
+Episode 1 (rXR5REl_wxI) retention: 1.00 -> 0.60 at 5% (~19 s) -> 0.53 at 10% (~38 s) -> 0.42 at 25%; 37% AVP.
+Rules from this:
+- THE FIRST 30-40 SECONDS DECIDE EVERYTHING. Open on a countryball in crisis (a country about to be deleted, arguing
+  for its life), THEN the rule in one line, THEN "stay till the end to see who survives". Never open on a rules
+  explanation, a host intro or a "fairness check". Target: 0.80 still watching at 5%.
+- Survivable rules only (flags, lines, size, colours): rules that obviously delete ~190 countries (Olympic gold, 140
+  views) tell viewers they're already out, so they don't click.
+- Judge a long-form after 7 days, not 24 hours. Volume builds the track record the algorithm needs (competitors: 24-71
+  long-forms; we have 4).
+- Shorts' 83% AVP comes from looping and says nothing about long-form demand; subscribers from Shorts rarely watch
+  long-forms (829 subs -> 75 subscriber-feed views). Long-forms must earn their own audience via Browse/Suggested.
+- Impressions/CTR are not visible to us yet; ask the creator for Studio screenshots when judging thumbnails.
+
 ## Never copy a topic (proven 2026-11-30)
 "Who STOLE the Statue of Liberty? 194 Suspects" got 1M views; at least 7 copies of the same topic got 5-400 views.
 Texas / US-state-bigger is already done by 8+ channels. Use the same TYPE of video (familiar title pattern, so YouTube
