@@ -22,7 +22,7 @@ const TW = (alts: string | string[], after = 0) => {
   return x[1];
 };
 const END = WORDS[WORDS.length - 1][2];
-export const GS6_FRAMES = Math.ceil((END + 0.9) * GS6_FPS);
+export const GS6_FRAMES = Math.ceil((END + 0.7) * GS6_FPS);
 
 const RED = "#e8423a";
 const GOLD = "#f5c518";
@@ -126,7 +126,7 @@ const fillOf = (c: (typeof WC)[number], t: number) => {
 // flag inside the shape: a featured country until it goes dark, the tied 11 while they are on the line
 const flagOf = (c: (typeof WC)[number], t: number) => {
   if (t >= RESET) return 0;
-  if (FEATURED.includes(c.g)) {
+  if (FEATURED.includes(c.g) && c.g !== "Russia") { // Russia spans the whole map: its flag crop shows only the blue band
     const m = [...TOP3, ...NAMED].find(([k]) => k === c.g)!;
     return clamp((t - (m[1] - 0.6)) / 0.2) * clamp((m[1] + 0.3 - t) / 0.05);
   }
