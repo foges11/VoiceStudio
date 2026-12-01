@@ -103,7 +103,11 @@ Median = median views of their last 15 uploads. Most launched Oct-Nov 2026: the 
 Winning rules right now: a line/zone/circle/ball touches your country; flag has X; a state/province/city beats your country.
 Nobody runs a working daily comment-vote series (only dead 2-year-old attempts): that's our lane.
 
-## Channel voice (creator pick, Dec 1 2026)
+## Channel voice (FINAL creator pick, Dec 1 2026): Chatterbox, plan/tools/voice_chatterbox.py
+Kokoro (below) was rejected as "so AI". Chatterbox default voice, exaggeration 0.7, cfg 0.4, sentence by sentence,
+NO pitch/speed changes (deeper + slower was rejected: "sounds more AI"). Always cut stray "mmm" sounds.
+
+## Old voice notes (Kokoro, rejected)
 Kokoro am_michael ("super smooth"; the faster, more energetic voices felt rushed), speed 1.12, Apache-2.0 licensed.
 Generator: plan/tools/voice.py. Never clone the CapCut voice (it's licensed to CapCut and modeled on a real person).
 Known fixes: write "Elon" as "Eelon". Every generated voice is transcribed and fixed before use.
