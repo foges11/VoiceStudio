@@ -223,3 +223,12 @@ with the ArtifactData tool: calendar status -> "posted", a videos row, an ideas 
 - Reply to the top comments early (each reply is another comment).
 - Each day: count votes, delete the winner, and show the shrinking map plus "N countries left". Keep it identical in structure so viewers know the format.
 - Post at a steady time; don't break the daily promise once it starts.
+
+## Originality check (Dec 1 2026, blueprint vs competitors)
+Same genre on purpose (deletion game + countryballs + "| Countryballs" so YouTube recommends us next to the hits). Too close, change:
+- Title wording: don't reuse Eight Billion Dots' exact "If ___, Your Country Is Deleted. Only 1 Survives". Use our own
+  phrasings, e.g. "Your Country Gets DELETED If ___", "___ Decides Which Countries Survive", "Only Countries Richer Than ___ Survive".
+- Thumbnail: "TOKYO > AUSTRALIA?!" + DELETED stamp is their look. Ours: the globe-host or a countryball reacting, our cyan map,
+  verdict word in our own style (e.g. "GONE", "SURVIVES?"), no copied stamp.
+- Rules: never line/circle touches, flag has X, state/city bigger (all taken). Ours: real-money/people comparisons (Elon > Norway type).
+Ours alone, keep in every video: roasting globe host, viewers vote in comments, cast with our own running jokes (not only stock stereotypes).
