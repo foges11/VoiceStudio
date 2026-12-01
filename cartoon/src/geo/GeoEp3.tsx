@@ -484,7 +484,7 @@ const shotCam = (i: number, t: number): Cam => {
 const cameras = (t: number): { stage: Cam; map: Cam; mapOp: number } => {
   let i = 0;
   while (i + 1 < SHOTS.length && SHOTS[i + 1][0] <= t) i++;
-  const u = inOut((t - SHOTS[i][0]) / 0.6);
+  const u = inOut((t - SHOTS[i][0]) / 0.85); // slower moves: fast pans past the money wall read as jitter
   const pick = (m: boolean): Cam => {
     let j = i;
     while (j >= 0 && isMap(SHOTS[j][1]) !== m) j--;
