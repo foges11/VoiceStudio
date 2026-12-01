@@ -35,9 +35,9 @@ const HEAD: Record<string, [string, string]> = { a: ["ELON", "> NORWAY?!"], b: [
 
 export const GeoThumb3: React.FC<{ variant?: "a" | "b" | "c" }> = ({ variant = "a" }) => {
   const ready = useFonts();
-  if (!ready) return <AbsoluteFill style={{ background: "#2a6fb0" }} />;
+  if (!ready) return <AbsoluteFill style={{ background: "#2fb7f5" }} />;
   return (
-    <AbsoluteFill style={{ background: "#2a6fb0" }}>
+    <AbsoluteFill style={{ background: "#2fb7f5" }}>
       <svg width={1920} height={1080} viewBox="0 0 1920 1080">
         <g transform="translate(960 600) scale(1.2) translate(-960 -520)">
           {WC.map((c, i) => (
@@ -54,7 +54,7 @@ export const GeoThumb3: React.FC<{ variant?: "a" | "b" | "c" }> = ({ variant = "
             <stop offset="1" stopColor="#000" stopOpacity={0.5} />
           </radialGradient>
         </defs>
-        <rect width={1920} height={1080} fill="url(#v3)" />
+        
 
         <text x={960} y={190} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={variant === "c" ? 150 : 200} stroke={INK} strokeWidth={variant === "c" ? 24 : 30} paintOrder="stroke" strokeLinejoin="round">
           <tspan fill={variant === "b" ? "#fff" : GOLD}>{HEAD[variant][0]}</tspan>
@@ -81,7 +81,7 @@ export const GeoThumb3: React.FC<{ variant?: "a" | "b" | "c" }> = ({ variant = "
         <path d="M 900 650 L 1040 720 L 900 790 L 930 720 Z" fill={GOLD} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
 
         {/* Norway: crying, deleted */}
-        <g transform="translate(1390 585) scale(2.15)">
+        <g transform="translate(1390 560) scale(2.45)">
           <clipPath id="nor3">
             <circle r={100} />
           </clipPath>
@@ -95,7 +95,7 @@ export const GeoThumb3: React.FC<{ variant?: "a" | "b" | "c" }> = ({ variant = "
             {variant === "a" ? "$652B" : "$652B"}
           </text>
         </g>
-        <g transform="translate(1400 845) rotate(-8) scale(0.78)">
+        <g transform="translate(1400 850) rotate(-8) scale(0.8)">
           <rect x={-330} y={-92} width={660} height={184} rx={24} fill={RED} stroke={INK} strokeWidth={12} />
           <rect x={-306} y={-68} width={612} height={136} rx={14} fill="none" stroke="#fff" strokeWidth={8} />
           <text y={44} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={134} fill="#fff" stroke={INK} strokeWidth={10} paintOrder="stroke">
