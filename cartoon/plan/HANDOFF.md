@@ -1,5 +1,6 @@
 # Start here (new session)
 Read this, then viral-playbook.md (all rules), then competitors.md if researching.
+- Creator is on Eastern time (UTC-5 in Dec). All posting times in Eastern; 3:00 PM ET = 20:00 UTC.
 - Channel: CoinFlipMind, geography countryballs + roasting globe host. Goal: YPP by Jan 31 2027 via long-form (4,000 h).
 - Work on branch claude/ai-cartoon-prompts-j2a3f8, code in cartoon/ (Remotion 4). Latest engine: src/geo/GeoEp3.tsx (long), GeoShort5.tsx (Short), MapFlags.tsx (flags).
 - Render: rm -rf build && npm run -s bundle; npx remotion render build <Comp> out/geo/x.mp4 --concurrency=4 --crf=18
