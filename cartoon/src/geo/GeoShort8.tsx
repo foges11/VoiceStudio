@@ -66,7 +66,7 @@ const shotOf = (i: number): Cam => {
   const [cx, cy] = ctr(nm);
   return { cx, cy: cy + 18, z, tilt: 24, rot: i % 2 ? -3 : 3 };
 };
-const WIDE: Cam = { cx: 1000, cy: 470, z: 1.5, tilt: 14, rot: 0 };
+const WIDE: Cam = { cx: 960, cy: 500, z: 0.86, tilt: 0, rot: 0 }; // USA to India in one frame
 const SHOTS: [number, Cam][] = [
   ...BEATS.map((b, i): [number, Cam] => [i === 0 ? 0 : b[3] - 0.35, shotOf(i)]),
   [ALL, WIDE],
@@ -138,7 +138,7 @@ const MapPlane: React.FC<{ t: number }> = ({ t }) => {
                 const [x, y] = k === "Germany" ? [x0 - 40, y0 - 55] : k === "Turkey" ? [x0 + 35, y0 + 30] : [x0, y0];
                 const o = ease((t - ALL - 0.4) / 0.3);
                 return (
-                  <g key={k} transform={`translate(${x} ${y}) scale(${(1.15 / cam.z) * (0.7 + 0.3 * o)})`} opacity={o}>
+                  <g key={k} transform={`translate(${x} ${y}) scale(${(1.35 / cam.z) * (0.7 + 0.3 * o)})`} opacity={o}>
                     <rect x={-70} y={-34} width={140} height={62} rx={18} fill="rgba(8,16,36,0.78)" stroke={heat(h)} strokeWidth={4} />
                     <text y={13} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={40} fill={heat(h)}>
                       {`${h}h`}
@@ -192,7 +192,7 @@ const Card: React.FC<{ t: number }> = ({ t }) => {
         width: 660,
         height: 210,
         borderRadius: 38,
-        background: "linear-gradient(160deg, rgba(255,255,255,0.24), rgba(255,255,255,0.06))",
+        background: "linear-gradient(160deg, rgba(30,40,70,0.82), rgba(8,14,32,0.88))", // dark glass so red/orange numbers read over desert
         border: "3px solid rgba(255,255,255,0.55)",
         backdropFilter: "blur(8px)",
         boxShadow: "0 20px 50px rgba(0,0,0,0.5), inset 0 0 30px rgba(255,255,255,0.15)",
@@ -318,6 +318,8 @@ export const GeoShort8: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
       <MapPlane t={t} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(2,10,28,0.9) 0%, rgba(2,10,28,0.25) 24%, rgba(2,10,28,0) 40%, rgba(2,10,28,0) 72%, rgba(2,10,28,0.75) 100%)" }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)" }} />
+      {/* wide shot: the whole map can't fill a 9:16 frame, so frame it as a band with dark space above and below */}
+      <AbsoluteFill style={{ opacity: clamp((t - ALL) / 0.4) * clamp((LOOP - 0.5 - t) / 0.4), background: "linear-gradient(180deg, #020a1c 0%, #020a1c 25%, rgba(2,10,28,0) 31%, rgba(2,10,28,0) 72%, #020a1c 78%, #020a1c 100%)" }} />
       <Title />
       <Card t={t} />
       <SameGame t={t} />
