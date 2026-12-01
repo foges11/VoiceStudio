@@ -92,7 +92,7 @@ const SHOTS: [number, Cam][] = [
   [T.mexico - 0.3, at("Mexico", 3.6)],
   [T.brazil - 0.3, at("Brazil", 2.5)],
   [T.india - 0.3, at("India", 3)],
-  [ALL_AT - 0.2, { cx: 1000, cy: 500, z: 1.25 }],
+  [ALL_AT - 0.2, { cx: 1040, cy: 520, z: 0.72 }], // every data country (USA to Japan) in one frame
   [RESET - 0.3, WIDE],
 ];
 const camAt = (t: number): Cam => {
@@ -125,10 +125,12 @@ const MapLayer: React.FC<{ t: number }> = ({ t }) => {
       {/* hour labels on the map once everything is lit */}
       {t >= ALL_AT + 0.6 && t < RESET
         ? DATA.map(([k, , h]) => {
-            const [x, y] = k === "United States of America" ? [450, 345] : ctr(k);
+            const [x0, y0] = k === "United States of America" ? [450, 345] : ctr(k);
+            const [dx, dy] = k === "United Kingdom" ? [-110, -30] : k === "Germany" ? [75, -50] : [0, 0]; // keep the two European tags apart
+            const [x, y] = [x0 + dx, y0 + dy];
             const o = ease((t - ALL_AT - 0.6) / 0.25);
             return (
-              <g key={k} transform={`translate(${x} ${y}) scale(${(1 / cam.z) * (0.7 + 0.3 * o)})`} opacity={o}>
+              <g key={k} transform={`translate(${x} ${y}) scale(${(1.25 / cam.z) * (0.7 + 0.3 * o)})`} opacity={o}>
                 <rect x={-62} y={-30} width={124} height={56} rx={14} fill="#fff" stroke={INK} strokeWidth={5} />
                 <text y={14} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={38} fill={INK}>
                   {`${h}h`}
