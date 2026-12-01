@@ -93,7 +93,7 @@ export const Root: React.FC = () => (
     <Composition id="GeoShort3" component={GeoShort3} durationInFrames={GS3_FRAMES} fps={GS3_FPS} width={1080} height={1920} defaultProps={{ audio: true }} />
     <Composition id="GeoShort4" component={GeoShort4} durationInFrames={GS4_FRAMES} fps={GS4_FPS} width={1080} height={1920} defaultProps={{ audio: true }} />
     <Composition id="GeoEp3" component={GeoEp3} durationInFrames={GEO3_FRAMES} fps={GEO3_FPS} width={1920} height={1080} defaultProps={{ audio: true }} />
-    <Composition id="GeoThumb3" component={GeoThumb3} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="GeoThumb3" component={GeoThumb3} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ variant: "a" as const }} />
     <Composition id="GeoThumb" component={GeoThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="GeoCast" component={GeoCast} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="CoinflipEp1Test" component={Ep1Test} durationInFrames={EP1T_FRAMES} fps={EP1T_FPS} width={1920} height={1080} />
