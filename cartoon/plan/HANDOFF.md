@@ -9,6 +9,11 @@ Read this, then viral-playbook.md (all rules), then competitors.md if researchin
 - Post Instagram (Shorts only, never long-forms): Windsor execute_action create_video_post, account 17841462071478208.
 - Public video URLs: push to repo foges11/Videos- (raw.githubusercontent.com/foges11/Videos-/main/<file>, max 100 MB).
 - Dashboard: https://claude.ai/artifact/1eecV8FvECv2MPXaLrSigY (ArtifactData). Update it whenever the creator reports something.
-- Posted: Day 3 Short 07W9WOSYMhc, Elon long-form cQyjyQJcHnQ, Landlocked Short GStpx2wzoC8 (IG 18133244329873882). ~829 subs Dec 1.
+- Posted: Day 4 Short DhFhJbpA1Wc (IG 18133319233869472, Dec 1 19:30 UTC; 46 deleted, 54 left, Day 5 = 30 most-voted go -> 24 left), Day 3 Short 07W9WOSYMhc, Elon long-form cQyjyQJcHnQ, Landlocked Short GStpx2wzoC8 (IG 18133244329873882). ~829 subs Dec 1.
 - Scheduled tasks: Series producer + Comment manager PAUSED (save usage). Daily report M/W/F, Research scout Thu, Retention review Sun.
 - Rules: no emojis in titles; titles end "| Countryballs"; never copy a topic; triple check; short replies; low usage.
+- Day N workflow (Day 4 = src/geo/GeoShort6.tsx): count votes free via Windsor (youtube comment_text filtered by comment_video_id;
+  instagram comment_text by media_id), skip save/don't/keep comments, ties at the cutoff survive. VO: Chatterbox, then
+  plan/tools/words.py (HF_HUB_DISABLE_XET=1, small.en + base.en) -> src/geo/shortN-words.json. SFX: python3 plan/tools/make_sfx.py public/geo/sfx.
+- vidIQ credits: 4 left until Dec 16 (analytics blocked; uploads/drafts/publish are free). Windsor read history = last 30 days.
+- Videos- repo: this session pushes to branch claude/channel-ops-playbook-499que; raw URL uses that branch name instead of main.

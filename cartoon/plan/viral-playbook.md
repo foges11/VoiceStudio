@@ -106,6 +106,8 @@ Nobody runs a working daily comment-vote series (only dead 2-year-old attempts):
 ## Channel voice (FINAL creator pick, Dec 1 2026): Chatterbox, plan/tools/voice_chatterbox.py
 Kokoro (below) was rejected as "so AI". Chatterbox default voice, exaggeration 0.7, cfg 0.4, sentence by sentence,
 NO pitch/speed changes (deeper + slower was rejected: "sounds more AI"). Always cut stray "mmm" sounds.
+Day 4 (Dec 1): creator "I love the voice". Fixes that worked: regenerate a weak word's whole line alone; splice a clean word
+("Gone") from elsewhere in the take; shorten pauses over 0.5 s to ~0.42 s (cutting at -38 dB clipped soft word endings, use -52 dB).
 
 ## Old voice notes (Kokoro, rejected)
 Kokoro am_michael ("super smooth"; the faster, more energetic voices felt rushed), speed 1.12, Apache-2.0 licensed.
