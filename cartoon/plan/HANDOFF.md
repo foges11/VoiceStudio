@@ -20,3 +20,6 @@ Read this, then viral-playbook.md (all rules), then competitors.md if researchin
 - Videos- repo: this session pushes to branch claude/channel-ops-playbook-499que; raw URL uses that branch name instead of main.
 - Dec 1: creator ENDED the "Which Country Gets Deleted" daily series after Day 4 ("it calmed down": Day 1 71K, Day 2 37K, Day 3 14K views). Calendar Day 5-10 rows marked dropped.
 - Satellite look (creator asked for "high quality vids like this"): src/geo/SatLook.tsx test + plan/tools/make_sat.py (world.json is ROBINSON, not Miller). Not used in a posted video yet.
+- Dec 2: YOUTUBE CHANNEL SUSPENDED for "Spam, deceptive practices and scams". Creator is appealing (honest draft given). NO YouTube uploads,
+  no new channel (circumvention). Likely triggers: 5+ uploads/day via vidIQ, same-topic GTA doubles, abrupt topic switch, long tag lists.
+  If reinstated: max 1 upload/day, no same-topic doubles, short relevant tags, tick "altered or synthetic content". 9 AM check reminder cancelled.
